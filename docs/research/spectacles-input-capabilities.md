@@ -1,0 +1,20 @@
+# Spectacles Input Capabilities for Via-Transitum
+
+## Findings
+
+The Lens Studio preview previously identified the connected target as “SPECS 27.” The official sources below describe Snap Spectacles and Spectacles (2024); confirm the exact hardware/runtime version before treating every capability as available on that target.
+
+- **Hand tracking is the strongest confirmed primary input.** Spectacles Interaction Kit supports direct pinch, direct poke, and indirect/ray-based hand interaction. Snap's design guidance recommends hand interaction as the default and says SIK switches between near- and far-field targeting automatically. This suits an explicit “start crossing” or “I’m ready” action, but is less suitable than head orientation for continuous left/right checks. [Hand Tracking](https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/handtracking), [Choosing an Input](https://developers.snap.com/spectacles/best-practices/design-for-spectacles/choosing-an-input)
+- **Voice and a phone controller are documented alternatives.** Spectacles (2024) supports Voice ML, and Snap describes mobile controllers for secondary input, including tapping and swiping. The phone can also act as a tracked 6DoF controller. These could provide an optional “begin crossing” command or accessible fallback. [Spectacles introduction](https://developers.snap.com/spectacles/get-started/introduction#explore-dynamic-interactions-with-spectacles), [Choosing an Input](https://developers.snap.com/spectacles/best-practices/design-for-spectacles/choosing-an-input)
+- **Do not rely on the legacy Tap/Touch events on Spectacles (2024).** The compatibility list marks `TapEvent`, `TouchStartEvent`, `TouchMoveEvent`, and `TouchEndEvent` unsupported. This is distinct from the documented mobile-controller input; verify the controller setup separately. [Compatibility List: Unsupported Events](https://developers.snap.com/spectacles/about-spectacles-features/compatibility-list#events)
+- **Device rotation can represent looking around, but validate the implementation on SPECS 27.** Lens Studio's Device Tracking Rotation mode uses the device gyroscope to rotate an attached object/camera and supports looking around a 3D scene. The source does not establish a ready-made “looked left/right” event or confirm this exact mode on the connected target, so prototype yaw sampling and thresholds on device. Do not describe this as eye-gaze tracking. [Device Tracking: Rotation Mode](https://developers.snap.com/lens-studio/features/ar-tracking/world/tracking-modes#using-rotation-mode)
+- **Walking/stepping detection is not confirmed here.** Device Tracking documentation describes movement through a scene in supported tracking modes, but that alone does not confirm reliable footstep detection or that a user can safely step through the simulated crossing. Keep physical movement optional until tested. [Device Tracking](https://developers.snap.com/lens-studio/features/ar-tracking/world/tracking-modes)
+
+## Recommended MVP for the crossing trainer
+
+1. Use device/head orientation to record deliberate left and right checks, with a dwell threshold and clear visual feedback. Validate that the signal is available, stable, and distinguishable from ordinary head movement on SPECS 27.
+2. Model waiting as elapsed time while traffic continues; waiting is app state, not a separate hardware input.
+3. Use a pinch/poke or a voice command for a clear “start crossing” decision. Offer the phone controller only if the target setup supports it and hands-free use is not required.
+4. Do not require walking into the virtual lane in the first version. If later tested, make it an optional interaction in a clear, obstacle-free practice area and provide a non-movement alternative.
+
+This prioritizes the behavior the lesson is meant to teach—checking both directions, judging a gap, and choosing when to cross—without presenting the Lens as a real-road safety detector. Keep feedback instructional and make clear that simulated traffic cannot certify a real crossing as safe.

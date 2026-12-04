@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/d5ff9243-2fec-4afe-9970-5607fb882c3f>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> b535e41a-e7a5-4ab8-bb6b-0550543bffcb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> b535e41a-e7a5-4ab8-bb6b-0550543bffcb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> ac9f19a5-edb2-4096-9eab-ae10f0a10734
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/ac9f19a5-edb2-4096-9eab-ae10f0a10734>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4296e8d5-cf48-4c4c-ae4e-afd162ebb3a2
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    checker: false
+    feedbackText: false
+    signal: false
+    summaryText: false
+    traffic: false
+    warningText: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - checker: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      signal: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      traffic: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      warningText: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      feedbackText: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      summaryText: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 checker
+    - // @input AssignableType_2 signal
+    - // @input AssignableType_3 traffic
+    - // @input SceneObject warningText
+    - // @input SceneObject feedbackText
+    - // @input SceneObject summaryText

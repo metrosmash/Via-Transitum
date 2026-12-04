@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/015ba1fc-d673-444d-a878-d8e1aeefd5f8>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e68f0152-9931-4850-ad9e-4310ce6e6bac
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e68f0152-9931-4850-ad9e-4310ce6e6bac
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 274a723b-4b6c-4058-8f9e-f80045e0f764
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/274a723b-4b6c-4058-8f9e-f80045e0f764>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 24095a92-b565-4d2d-bec9-9e942b99ed21
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    boxMesh: false
+    carMaterial: false
+    danfoMaterial: false
+    okadaMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - boxMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      carMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      danfoMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      okadaMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.RenderMesh boxMesh
+    - // @input Asset.Material carMaterial
+    - // @input Asset.Material danfoMaterial
+    - // @input Asset.Material okadaMaterial

@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/9602b4fa-088f-4a4b-954e-372b66fe3b00>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0315232f-292d-49b6-965a-fda73fe06c85
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0315232f-292d-49b6-965a-fda73fe06c85
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 649ab128-21fd-411c-96fe-0c8615ba4238
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/649ab128-21fd-411c-96fe-0c8615ba4238>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 3e18b679-d785-4c71-b501-1fe65c7d8a75
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    leftIndicator: false
+    rightIndicator: false
+    trafficDirector: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      leftIndicator: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      rightIndicator: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      trafficDirector: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject cameraObject
+    - // @input SceneObject leftIndicator
+    - // @input SceneObject rightIndicator
+    - // @input AssignableType_1 trafficDirector

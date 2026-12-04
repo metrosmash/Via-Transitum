@@ -2,8 +2,8 @@
  * The checks verdict comes before the gap verdict: the learner hears about
  * missed checks first, then about gap timing. */
 
-import { isGapSafe } from "./gapRule.js";
-import type { VehicleReading } from "./gapRule.js";
+import { isGapSafe } from "./gapRule";
+import type { VehicleReading } from "./gapRule";
 
 export type FeedbackCase = "good" | "missed-side" | "stale-checks" | "short-gap";
 

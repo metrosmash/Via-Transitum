@@ -1,6 +1,6 @@
 /** Session loop: observe -> feedback (one signal) -> observe (restart). */
 
-import type { FeedbackCase } from "./feedbackDirector.js";
+import type { FeedbackCase } from "./feedbackDirector";
 
 export type SessionPhase = "observe" | "feedback";
 

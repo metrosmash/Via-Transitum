@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/1e51e09b-4973-4125-acd9-be1831d9862c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> afddf1f8-5e49-45d0-afb7-aa15bc6c1c0d
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> afddf1f8-5e49-45d0-afb7-aa15bc6c1c0d
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8393638d-52d0-45be-bdef-21037d0563c3
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8393638d-52d0-45be-bdef-21037d0563c3>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: f5f1f3a4-9cde-4fc4-b444-194dfdd5f174
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fallbackButton: false
+    pressedFeedback: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - fallbackButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pressedFeedback: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject fallbackButton
+    - // @input SceneObject pressedFeedback

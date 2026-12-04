@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 (Editor and packages unblock).
 
-**Status:** ready-for-agent
+**Status:** done — 1 s debounce green in `tests/signalGate.test.js`; anywhere-pinch via `HandInputData.onPinchDown` + preview `CrossButton` Interactable with pressed feedback; pinch registration verified live (commit `fba0741`).
 
 **Spec:** per the approved design brief — the glasses keep the anywhere-pinch so the learner's eyes never leave traffic to hunt for a button; the preview gets one big fallback button (below eye level, inside the view while deciding, about arm's length away — all defaults) that highlights when aimed at, built on the interaction kit so the preview mouse and automated interaction tests can drive it; pressed-state feedback is immediate; a 1 s debounce makes rapid double-pinches count once; no voice input in this version.
 

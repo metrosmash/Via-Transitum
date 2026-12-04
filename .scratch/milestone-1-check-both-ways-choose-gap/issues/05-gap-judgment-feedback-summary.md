@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Roadside with two-lane proxy traffic), 03 (Head-yaw checks with directional highlight), 04 (Crossing decision — anywhere-pinch with preview fallback button).
 
-**Status:** ready-for-agent
+**Status:** done — four fixed cases green in `tests/feedbackDirector.test.js`, session loop green in `tests/session.test.js`; freeze + calm copy + summary + enclosed-space warning + restart live in preview; 4/5 LEAF scenarios pass (`via-transitum-*-reachable` blocked: Bitmoji animation download fails in this environment); on-device yaw/pinch feel still to confirm (commit `fba0741`).
 
 **Spec:** per the approved design brief — a safe gap means no vehicle reaches the crossing point within 4 s of the signal at its current speed, with both checks fresh; exactly four visuals-first fixed cases: waited well with both checks (good), checked one side only, checks stale so check again, gap too short so wait for a longer one — each naming the missed rule, never blaming the learner; poor timing freezes traffic in place, highlights the threat, and states the rule, with no impact, hit, or near-miss celebration; the summary shows checks, timing versus the rule, and one tip, then restarts the loop; a start-up warning telling the learner to use an enclosed space shows once before the loop begins; nothing points at out-of-view threats — finding traffic is purely the learner's routine; automated interaction scenarios cover each done criterion with passes reported and gaps named.
 

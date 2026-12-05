@@ -46,7 +46,7 @@ export const VEHICLE_SIZE: Record<VehicleKind, { x: number; y: number; z: number
 };
 
 export const VEHICLE_COLOR: Record<VehicleKind, { r: number; g: number; b: number }> = {
-  car: { r: 0.2, g: 0.5, b: 1.0 },
+  car: { r: 0.2, g: 1.0, b: 0.4 },
   danfo: { r: 1.0, g: 0.8, b: 0.1 },
-  okada: { r: 1.0, g: 0.45, b: 0.1 },
+  okada: { r: 0.2, g: 0.5, b: 1.0 },
 };

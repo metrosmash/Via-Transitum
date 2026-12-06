@@ -29,3 +29,10 @@ ls-live-instance.json.tmp
 
 # Added by Lens Studio (LEAF plugin)
 leaf_plugin_settings.json
+
+# Local-only / generated artifacts (never commit)
+.virtual-scene.json
+.virtual-scene.runtime.json
+Packages/AiPreviewAgent*.lspkg
+Packages/AiPreviewAgent*.lspkg.meta
+Plugins/

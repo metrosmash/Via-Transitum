@@ -299,7 +299,7 @@
     - !<own> a0b66eaf-0859-42ab-8f46-e822e3f226c7
     - !<own> 5ed65ff1-e928-4c9f-b4ba-b91e8023a0aa
   Components:
-    []
+    - !<own> 53d44356-0f55-4c2d-8021-49fbf86445ca
 - !<RenderMeshVisual/087c288a-b313-406a-8540-2505e98a05d7>
   PrefabRemaps:
     []
@@ -801,6 +801,25 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<ColliderComponent/53d44356-0f55-4c2d-8021-49fbf86445ca>
+  PrefabRemaps:
+    []
+  Name: Physics Collider
+  Enabled: true
+  Shape: !<Sphere>
+    FitVisual: false
+    Radius: 150.000000
+  Matter: !<reference> 00000000-0000-0000-0000-000000000000
+  Filter: !<reference> 00000000-0000-0000-0000-000000000000
+  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
+  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableSmoothing: false
+  PositionTension: 30.000000
+  RotationTension: 30.000000
+  ForceCompound: false
+  ExcludeFromParentCompounding: false
+  Intangible: false
+  ShowCollider: false
 - !<SceneObject/5b512b6c-15ae-4091-ba63-91fa17821d8f>
   PrefabRemaps:
     []
@@ -888,7 +907,7 @@
   LocalTransform: !<TransformEntity>
     Position: {x: 392.000000, y: 0.000000, z: 10.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 5.000000, y: 305.000000, z: 2.000000}
+    Scale: {x: 5.000000, y: 195.000000, z: 2.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
@@ -1309,7 +1328,7 @@
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 5.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 780.000000, y: 300.000000, z: 2.000000}
+    Scale: {x: 780.000000, y: 190.000000, z: 2.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
@@ -1372,7 +1391,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -150.000000, z: 10.000000}
+    Position: {x: 0.000000, y: -95.000000, z: 10.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 788.000000, y: 5.000000, z: 2.000000}
     HasSegmentScaleCompensation: false
@@ -1389,7 +1408,7 @@
   LocalTransform: !<TransformEntity>
     Position: {x: -392.000000, y: 0.000000, z: 10.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 5.000000, y: 305.000000, z: 2.000000}
+    Scale: {x: 5.000000, y: 195.000000, z: 2.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
@@ -1579,7 +1598,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 70.000000, z: 10.000000}
+    Position: {x: 0.000000, y: 35.000000, z: 10.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1626,7 +1645,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 120.000000
+  FontSize: 800.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -1715,7 +1734,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -70.000000, z: 10.000000}
+    Position: {x: 0.000000, y: -45.000000, z: 10.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1845,7 +1864,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 150.000000, z: 10.000000}
+    Position: {x: 0.000000, y: 95.000000, z: 10.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 788.000000, y: 5.000000, z: 2.000000}
     HasSegmentScaleCompensation: false
@@ -1887,7 +1906,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 96.000000
+  FontSize: 600.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:

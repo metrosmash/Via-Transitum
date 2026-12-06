@@ -665,6 +665,7 @@
     []
   Components:
     - !<own> bf3769d0-03fc-4978-aa84-180249fd1c9b
+    - !<own> e12e0308-969c-4a6d-89b1-3788386e5679
 - !<RenderMeshVisual/4a718688-7412-411c-bc45-647e2ace1140>
   PrefabRemaps:
     []
@@ -1794,7 +1795,7 @@
   PrefabRemaps:
     []
   Name: Render Mesh Visual
-  Enabled: true
+  Enabled: false
   RenderOrder: 0
   StretchMode: Stretch
   VerticalAlignment: Center
@@ -1826,6 +1827,25 @@
     - !<own> 12004bfa-ac99-4401-9ec6-1cd3e30ec993
   Components:
     []
+- !<ColliderComponent/e12e0308-969c-4a6d-89b1-3788386e5679>
+  PrefabRemaps:
+    []
+  Name: Physics Collider
+  Enabled: true
+  Shape: !<Sphere>
+    FitVisual: true
+    Radius: 6.000000
+  Matter: !<reference> 00000000-0000-0000-0000-000000000000
+  Filter: !<reference> 00000000-0000-0000-0000-000000000000
+  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
+  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableSmoothing: false
+  PositionTension: 30.000000
+  RotationTension: 30.000000
+  ForceCompound: false
+  ExcludeFromParentCompounding: false
+  Intangible: false
+  ShowCollider: false
 - !<Text/e3f22053-cf16-47b5-ab84-2d6d1f87018d>
   PrefabRemaps:
     []
@@ -2053,7 +2073,7 @@
   ScriptInputs:
     "":
       warningText: !<reference.SceneObject> bbaff42a-60d0-4424-b50e-32f71661e916
-      acknowledgeButton: !<reference.SceneObject> 4cfcaf83-65c1-41b7-a396-55ba225aa061
+      acknowledgeButton: !<reference.SceneObject> 494f6b8b-ff53-4d4a-997c-0daa93902b59
   ScriptTypes:
     "":
       {}

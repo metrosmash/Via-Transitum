@@ -17,8 +17,9 @@ export type LaneTuning = {
   kinds: VehicleKind[];
 };
 
-export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {
-  lanes: [
+export const ROAD_Y = -125;
+
+export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {  lanes: [
     {
       laneZ: -350,
       direction: -1,

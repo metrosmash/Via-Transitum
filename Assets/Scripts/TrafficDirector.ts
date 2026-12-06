@@ -1,7 +1,7 @@
 /** TrafficDirector: spawns and moves proxy vehicles on two lanes.
  * Exposes current gap-rule readings and a freeze for feedback. */
 
-import { TRAFFIC_TUNING, VEHICLE_SIZE, VEHICLE_COLOR, VehicleKind } from "./ViaTransitum/trafficTuning";
+import { TRAFFIC_TUNING, ROAD_Y, VEHICLE_SIZE, VEHICLE_COLOR, VehicleKind } from "./ViaTransitum/trafficTuning";
 import type { VehicleReading } from "./ViaTransitum/gapRule";
 import type { CheckSide } from "./ViaTransitum/checkTracker";
 
@@ -84,7 +84,7 @@ export class TrafficDirector extends BaseScriptComponent {
 
     const vehicle = global.scene.createSceneObject("Vehicle-" + kind);
     vehicle.getTransform().setLocalPosition(
-      new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, size.y / 2, lane.laneZ)
+      new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y + size.y / 2, lane.laneZ)
     );
     vehicle.getTransform().setLocalScale(new vec3(size.x, size.y, size.z));
 

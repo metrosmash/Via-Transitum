@@ -13,6 +13,8 @@ export type LaneTuning = {
   maxSpeed: number;
   /** Seconds between spawns. */
   spawnEvery: number;
+  /** Minimum cm between the spawn point and the nearest vehicle on this lane. */
+  minGapCm: number;
   /** Kinds that may appear on this lane. */
   kinds: VehicleKind[];
 };
@@ -23,17 +25,19 @@ export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {  lanes: 
     {
       laneZ: -350,
       direction: -1,
-      minSpeed: 500,
-      maxSpeed: 800,
+      minSpeed: 250,
+      maxSpeed: 450,
       spawnEvery: 2.5,
+      minGapCm: 400,
       kinds: ["car", "danfo", "okada"],
     },
     {
       laneZ: -260,
-      direction: 1,
+      direction: -1,
       minSpeed: 250,
       maxSpeed: 450,
       spawnEvery: 1.8,
+      minGapCm: 400,
       kinds: ["car", "danfo", "okada"],
     },
   ],

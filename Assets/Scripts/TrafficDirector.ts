@@ -8,6 +8,7 @@ import type { CheckSide } from "./ViaTransitum/checkTracker";
 type Vehicle = {
   object: SceneObject;
   lane: number;
+  targetLane: number;
   speed: number;
   kind: VehicleKind;
   baseColor: vec3;
@@ -53,26 +54,130 @@ export class TrafficDirector extends BaseScriptComponent {
     for (let lane = 0; lane < TRAFFIC_TUNING.lanes.length; lane++) {
       this.spawnTimers[lane] -= dt;
       if (this.spawnTimers[lane] <= 0) {
-        this.spawnVehicle(lane);
-        this.spawnTimers[lane] = TRAFFIC_TUNING.lanes[lane].spawnEvery;
+        if (this.spawnClear(lane)) {
+          this.spawnVehicle(lane);
+          this.spawnTimers[lane] = TRAFFIC_TUNING.lanes[lane].spawnEvery;
+        } else {
+          // Spawn blocked: retry soon instead of bunching up later.
+          this.spawnTimers[lane] = 0.3;
+        }
       }
     }
   }
 
-  private updateMotion(dt: number): void {
-    const wrapX = TRAFFIC_TUNING.wrapX;
+  /** True when no vehicle near the spawn point on the lane or passing through it. */
+  private spawnClear(laneIndex: number): boolean {
+    const lane = TRAFFIC_TUNING.lanes[laneIndex];
+    const spawnX = -lane.direction * TRAFFIC_TUNING.wrapX;
     for (const vehicle of this.vehicles) {
-      const lane = TRAFFIC_TUNING.lanes[vehicle.lane];
+      // Check both home and current lanes: overtakers pass through here too.
+      if (vehicle.lane !== laneIndex && vehicle.targetLane !== laneIndex) {
+        continue;
+      }
+      const x = vehicle.object.getTransform().getLocalPosition().x;
+      if (Math.abs(x - spawnX) < lane.minGapCm) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private updateMotion(dt: number): void {
+    // One-way road, no rear-ending: a blocked driver pulls into the other
+    // lane to overtake, then pulls back once clear. Lane changes glide
+    // sideways instead of snapping.
+    const lanes = TRAFFIC_TUNING.lanes;
+    for (const vehicle of this.vehicles) {
+      const lane = lanes[vehicle.targetLane];
       const transform = vehicle.object.getTransform();
       const pos = transform.getLocalPosition();
-      pos.x += lane.direction * vehicle.speed * dt;
+      const leader = this.leaderAhead(vehicle);
+      let speed = vehicle.speed;
+      if (leader !== null) {
+        const fx = pos.x;
+        const lx = leader.object.getTransform().getLocalPosition().x;
+        const bumperGap =
+          Math.abs(lx - fx) -
+          (VEHICLE_SIZE[vehicle.kind].x + VEHICLE_SIZE[leader.kind].x) / 2;
+        if (bumperGap < lane.minGapCm) {
+          const other = 1 - vehicle.targetLane;
+          if (vehicle.targetLane === vehicle.lane && this.laneClearFor(vehicle, other)) {
+            vehicle.targetLane = other;
+          } else {
+            speed = Math.min(speed, leader.speed);
+          }
+        }
+        if (bumperGap <= 0) {
+          speed = 0;
+        }
+      } else if (vehicle.targetLane !== vehicle.lane) {
+        // Nothing ahead and we're on the passing lane: pull back home.
+        if (this.laneClearFor(vehicle, vehicle.lane)) {
+          vehicle.targetLane = vehicle.lane;
+        }
+      }
+      pos.x += lane.direction * speed * dt;
+      const wrapX = TRAFFIC_TUNING.wrapX;
       if (pos.x > wrapX) {
         pos.x = -wrapX;
       } else if (pos.x < -wrapX) {
         pos.x = wrapX;
       }
+      // Recycled to the far end: settle back to the home lane so wrapped
+      // vehicles don't pile onto the spawn area mid-overtake.
+      if (Math.abs(pos.x - -lane.direction * wrapX) < lane.minGapCm) {
+        vehicle.targetLane = vehicle.lane;
+      }
+      const passZ = lanes[vehicle.targetLane].laneZ;
+      if (Math.abs(passZ - pos.z) > 1) {
+        // Glide sideways toward the target lane instead of snapping.
+        const glide = Math.min(Math.abs(passZ - pos.z), 120 * dt);
+        pos.z += Math.sign(passZ - pos.z) * glide;
+      } else {
+        pos.z = passZ;
+      }
       transform.setLocalPosition(pos);
     }
+  }
+
+  /** Nearest vehicle ahead of `follower` on its current target lane. */
+  private leaderAhead(follower: Vehicle): Vehicle | null {
+    const lane = TRAFFIC_TUNING.lanes[follower.targetLane];
+    const fx = follower.object.getTransform().getLocalPosition().x;
+    let best: Vehicle | null = null;
+    let bestDist = Infinity;
+    for (const other of this.vehicles) {
+      if (other === follower || other.targetLane !== follower.targetLane) {
+        continue;
+      }
+      const ox = other.object.getTransform().getLocalPosition().x;
+      // Ahead means further along the lane direction.
+      const dist = lane.direction > 0 ? ox - fx : fx - ox;
+      if (dist > 0 && dist < bestDist) {
+        bestDist = dist;
+        best = other;
+      }
+    }
+    return best;
+  }
+
+  /** True when `vehicle` can sit on `laneIndex` without hitting anyone there. */
+  private laneClearFor(vehicle: Vehicle, laneIndex: number): boolean {
+    const lane = TRAFFIC_TUNING.lanes[laneIndex];
+    const vx = vehicle.object.getTransform().getLocalPosition().x;
+    for (const other of this.vehicles) {
+      if (other === vehicle || other.targetLane !== laneIndex) {
+        continue;
+      }
+      const ox = other.object.getTransform().getLocalPosition().x;
+      const bumperGap =
+        Math.abs(ox - vx) -
+        (VEHICLE_SIZE[vehicle.kind].x + VEHICLE_SIZE[other.kind].x) / 2;
+      if (bumperGap < lane.minGapCm) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private spawnVehicle(laneIndex: number): void {
@@ -100,7 +205,7 @@ export class TrafficDirector extends BaseScriptComponent {
         : this.okadaMaterial;
     visual.mainMaterial = material;
 
-    this.vehicles.push({ object: vehicle, lane: laneIndex, speed, kind, baseColor });
+    this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
   }
 
   /** Gap-rule readings: distance of each approaching vehicle to x=0. */

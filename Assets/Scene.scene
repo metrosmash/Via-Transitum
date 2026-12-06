@@ -907,6 +907,7 @@
     "":
       boxMesh: !<reference.RenderMesh> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
       carMaterial: !<reference.Material> 5cf5cd07-893a-4c49-95d4-472c0a814f2c
+      carPrefab: !<reference.ObjectPrefab> 583b2efe-1b5a-41e1-923d-d028352e3141
       danfoMaterial: !<reference.Material> 85b7c6b3-f5a6-4811-ac96-37c35b2660f4
       okadaMaterial: !<reference.Material> e661e2d1-bbfe-4fe0-9f16-0d87abbf2ccb
       okadaPrefab: !<reference.ObjectPrefab> 0dc9de44-8076-4bee-9bd7-a9089e6cc0a3

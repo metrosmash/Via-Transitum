@@ -198,7 +198,7 @@ export class TrafficDirector extends BaseScriptComponent {
       vehicle.getTransform().setLocalPosition(
         new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
       );
-      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI / 2, 0));
+      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
       this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
       return;
     }

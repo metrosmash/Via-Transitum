@@ -237,7 +237,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 900.000000, y: 1.000000, z: -205.000000}
+    Position: {x: 900.000000, y: 1.000000, z: -115.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -252,7 +252,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -900.000000, y: 1.000000, z: -405.000000}
+    Position: {x: -900.000000, y: 1.000000, z: -495.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -429,7 +429,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -300.000000, y: 1.000000, z: -405.000000}
+    Position: {x: -300.000000, y: 1.000000, z: -495.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -791,7 +791,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -900.000000, y: 1.000000, z: -205.000000}
+    Position: {x: -900.000000, y: 1.000000, z: -115.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -1101,7 +1101,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 300.000000, y: 1.000000, z: -405.000000}
+    Position: {x: 300.000000, y: 1.000000, z: -495.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -1261,7 +1261,7 @@
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -4.000000, z: -305.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 2400.000000, y: 8.000000, z: 220.000000}
+    Scale: {x: 2400.000000, y: 8.000000, z: 400.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
@@ -1366,7 +1366,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -300.000000, y: 1.000000, z: -205.000000}
+    Position: {x: -300.000000, y: 1.000000, z: -115.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -1682,7 +1682,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 300.000000, y: 1.000000, z: -205.000000}
+    Position: {x: 300.000000, y: 1.000000, z: -115.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -1818,7 +1818,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 900.000000, y: 1.000000, z: -405.000000}
+    Position: {x: 900.000000, y: 1.000000, z: -495.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false

@@ -23,21 +23,21 @@ export const ROAD_Y = -125;
 
 export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {  lanes: [
     {
-      laneZ: -350,
+      laneZ: -400,
       direction: -1,
       minSpeed: 250,
       maxSpeed: 450,
       spawnEvery: 2.5,
-      minGapCm: 400,
+      minGapCm: 900,
       kinds: ["car", "danfo", "okada"],
     },
     {
-      laneZ: -260,
+      laneZ: -210,
       direction: -1,
       minSpeed: 250,
       maxSpeed: 450,
       spawnEvery: 1.8,
-      minGapCm: 400,
+      minGapCm: 900,
       kinds: ["car", "danfo", "okada"],
     },
   ],
@@ -45,9 +45,9 @@ export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {  lanes: 
 };
 
 export const VEHICLE_SIZE: Record<VehicleKind, { x: number; y: number; z: number }> = {
-  car: { x: 180, y: 70, z: 80 },
-  danfo: { x: 220, y: 95, z: 90 },
-  okada: { x: 90, y: 60, z: 40 },
+  car: { x: 450, y: 175, z: 200 },
+  danfo: { x: 550, y: 237, z: 225 },
+  okada: { x: 225, y: 150, z: 100 },
 };
 
 export const VEHICLE_COLOR: Record<VehicleKind, { r: number; g: number; b: number }> = {

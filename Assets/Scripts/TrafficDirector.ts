@@ -198,6 +198,9 @@ export class TrafficDirector extends BaseScriptComponent {
     const tuned = VEHICLE_COLOR[kind];
     const baseColor = new vec3(tuned.r, tuned.g, tuned.b);
 
+/** World scale: prefab models are built small; spawn at life size. */
+const WORLD_SCALE = 2.5;
+
     if (kind === "okada" && !isNull(this.okadaPrefab)) {
       const vehicle = this.okadaPrefab.instantiate(null);
       vehicle.name = "Vehicle-okada";
@@ -205,6 +208,7 @@ export class TrafficDirector extends BaseScriptComponent {
         new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
       );
       vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
       this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
       return;
     }
@@ -216,6 +220,7 @@ export class TrafficDirector extends BaseScriptComponent {
         new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
       );
       vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
       this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
       return;
     }
@@ -227,6 +232,7 @@ export class TrafficDirector extends BaseScriptComponent {
         new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
       );
       vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
       this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
       return;
     }

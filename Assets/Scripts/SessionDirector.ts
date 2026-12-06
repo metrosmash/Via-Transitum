@@ -41,6 +41,9 @@ export class SessionDirector extends BaseScriptComponent {
   @input
   summaryText: SceneObject;
 
+  @input
+  warningConfirmButton: SceneObject;
+
   private session: Session = createSession();
   private warned: boolean = false;
 
@@ -48,15 +51,25 @@ export class SessionDirector extends BaseScriptComponent {
     this.feedbackText.enabled = false;
     this.summaryText.enabled = false;
     this.warningText.enabled = true;
+    if (!isNull(this.warningConfirmButton)) {
+      this.warningConfirmButton.enabled = true;
+    }
     this.signal.onSignal = (now: number) => this.onSignal(now);
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
   }
 
-  private onSignal(now: number): void {
+  private dismissWarning(): void {
     if (!this.warned) {
       this.warned = true;
       this.warningText.enabled = false;
     }
+    if (!isNull(this.warningConfirmButton)) {
+      this.warningConfirmButton.enabled = false;
+    }
+  }
+
+  private onSignal(now: number): void {
+    this.dismissWarning();
     if (this.session.phase === "feedback") {
       this.restart();
       return;

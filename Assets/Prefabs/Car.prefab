@@ -53,7 +53,7 @@
   ShadowColor: {1,1,1,1}
   ShadowDensity: 1.00000000000
   Materials:
-    - !<reference> 5cf5cd07-893a-4c49-95d4-472c0a814f2c
+    - !<reference> 7d5834f9-9d05-4151-b662-2a9a35aac28c
   Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true

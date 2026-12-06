@@ -45,9 +45,9 @@ export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {  lanes: 
 };
 
 export const VEHICLE_SIZE: Record<VehicleKind, { x: number; y: number; z: number }> = {
-  car: { x: 450, y: 175, z: 200 },
-  danfo: { x: 550, y: 237, z: 225 },
-  okada: { x: 225, y: 150, z: 100 },
+  car: { x: 360, y: 140, z: 160 },
+  danfo: { x: 440, y: 190, z: 180 },
+  okada: { x: 180, y: 120, z: 80 },
 };
 
 export const VEHICLE_COLOR: Record<VehicleKind, { r: number; g: number; b: number }> = {

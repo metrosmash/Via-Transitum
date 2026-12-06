@@ -199,7 +199,7 @@ export class TrafficDirector extends BaseScriptComponent {
     const baseColor = new vec3(tuned.r, tuned.g, tuned.b);
 
 /** World scale: prefab models are built small; spawn at life size. */
-const WORLD_SCALE = 2.5;
+const WORLD_SCALE = 2.0;
 
     if (kind === "okada" && !isNull(this.okadaPrefab)) {
       const vehicle = this.okadaPrefab.instantiate(null);

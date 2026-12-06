@@ -33,6 +33,7 @@
     carMaterial: false
     danfoMaterial: false
     okadaMaterial: false
+    okadaPrefab: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -46,6 +47,7 @@
       carMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       danfoMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       okadaMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      okadaPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -54,3 +56,4 @@
     - // @input Asset.Material carMaterial
     - // @input Asset.Material danfoMaterial
     - // @input Asset.Material okadaMaterial
+    - // @input Asset.ObjectPrefab okadaPrefab

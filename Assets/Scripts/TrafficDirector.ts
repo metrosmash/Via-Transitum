@@ -30,6 +30,9 @@ export class TrafficDirector extends BaseScriptComponent {
   @input
   okadaMaterial: Material;
 
+  @input
+  okadaPrefab: ObjectPrefab;
+
   private vehicles: Vehicle[] = [];
   private spawnTimers: number[] = [];
   private frozen: boolean = false;
@@ -186,6 +189,19 @@ export class TrafficDirector extends BaseScriptComponent {
     const speed =
       lane.minSpeed + Math.random() * (lane.maxSpeed - lane.minSpeed);
     const size = VEHICLE_SIZE[kind];
+    const tuned = VEHICLE_COLOR[kind];
+    const baseColor = new vec3(tuned.r, tuned.g, tuned.b);
+
+    if (kind === "okada" && !isNull(this.okadaPrefab)) {
+      const vehicle = this.okadaPrefab.instantiate(null);
+      vehicle.name = "Vehicle-okada";
+      vehicle.getTransform().setLocalPosition(
+        new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
+      );
+      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI / 2, 0));
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
+      return;
+    }
 
     const vehicle = global.scene.createSceneObject("Vehicle-" + kind);
     vehicle.getTransform().setLocalPosition(
@@ -195,8 +211,6 @@ export class TrafficDirector extends BaseScriptComponent {
 
     const visual = vehicle.createComponent("RenderMeshVisual");
     visual.mesh = this.boxMesh;
-    const tuned = VEHICLE_COLOR[kind];
-    const baseColor = new vec3(tuned.r, tuned.g, tuned.b);
     const material =
       kind === "car"
         ? this.carMaterial
@@ -231,18 +245,20 @@ export class TrafficDirector extends BaseScriptComponent {
       const onSide =
         side !== null &&
         ((side === "left" && x < 0) || (side === "right" && x > 0));
-      const visual = vehicle.object.getComponent("RenderMeshVisual");
-      if (isNull(visual)) {
+      const visuals = vehicle.object.getComponentsInDescendants("RenderMeshVisual");
+      if (!visuals || visuals.length === 0) {
         continue;
       }
-      if (approaching && onSide) {
-        const c = vehicle.baseColor;
-        const boost = (v: number) => Math.min(1, v + SPOTLIGHT_BOOST);
-        visual.mainPassOverrides = {
-          baseColor: new vec4(boost(c.x), boost(c.y), boost(c.z), 1),
-        };
-      } else if (visual.mainPassOverrides !== null) {
-        visual.mainPassOverrides = null;
+      for (const visual of visuals) {
+        if (approaching && onSide) {
+          const c = vehicle.baseColor;
+          const boost = (v: number) => Math.min(1, v + SPOTLIGHT_BOOST);
+          visual.mainPassOverrides = {
+            baseColor: new vec4(boost(c.x), boost(c.y), boost(c.z), 1),
+          };
+        } else if (visual.mainPassOverrides !== null) {
+          visual.mainPassOverrides = null;
+        }
       }
     }
   }

@@ -5,7 +5,7 @@
   LazyLoading: false
   RetainAssets: true
   PreviewEnvironment: !<reference> 00000000-0000-0000-0000-000000000000
-- !<RenderMeshVisual/0bf6b7ea-d208-42e9-8078-8507c9b59d01>
+- !<RenderMeshVisual/936c8713-2e86-441a-8ec3-09cc572ca6c5>
   PrefabRemaps:
     []
   Name: Render Mesh Visual
@@ -15,8 +15,8 @@
   VerticalAlignment: Center
   HorizontalAlignment: Center
   MeshShadowMode: None
-  ShadowColor: {1,1,1,1}
-  ShadowDensity: 1.00000000000
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
   Materials:
     - !<reference> 4f8ce95b-1176-43fa-8c1a-8957484fccf7
   Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
@@ -24,23 +24,23 @@
   BlendShapesEnabled: true
   BlendNormals: false
   BlendShapes:
-    { }
-- !<SceneObject/7ee9b240-77f4-423a-9b75-4c180d7efb0b>
+    {}
+- !<SceneObject/988a0eb0-968a-455d-9e53-af7b710c828e>
   PrefabRemaps:
     []
   Name: GlassBand
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {-10.0, 66.0, 0.0}
-    Rotation: {0,0,0}
-    Scale: {80.0, 17.0, 50.0}
+    Position: {x: -10.000000, y: 66.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 80.000000, y: 17.000000, z: 50.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
-    - !<own> 0bf6b7ea-d208-42e9-8078-8507c9b59d01
-- !<RenderMeshVisual/09f6fb86-3281-4be3-a21b-c0a0f461a4a2>
+    - !<own> 936c8713-2e86-441a-8ec3-09cc572ca6c5
+- !<RenderMeshVisual/615d5620-81dc-4563-b4cb-5fed4727aaa6>
   PrefabRemaps:
     []
   Name: Render Mesh Visual
@@ -50,8 +50,8 @@
   VerticalAlignment: Center
   HorizontalAlignment: Center
   MeshShadowMode: None
-  ShadowColor: {1,1,1,1}
-  ShadowDensity: 1.00000000000
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
   Materials:
     - !<reference> 7d5834f9-9d05-4151-b662-2a9a35aac28c
   Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
@@ -59,22 +59,22 @@
   BlendShapesEnabled: true
   BlendNormals: false
   BlendShapes:
-    { }
-- !<SceneObject/b14c2e68-a4f1-47d7-8c20-b09b80371133>
+    {}
+- !<SceneObject/f7863af3-69e6-49fe-9192-e62eaa9e911f>
   PrefabRemaps:
     []
   Name: Roof
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {-10.0, 79.0, 0.0}
-    Rotation: {0,0,0}
-    Scale: {80.0, 8.0, 50.0}
+    Position: {x: -10.000000, y: 79.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 80.000000, y: 8.000000, z: 50.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
-    - !<own> 09f6fb86-3281-4be3-a21b-c0a0f461a4a2
+    - !<own> 615d5620-81dc-4563-b4cb-5fed4727aaa6
 - !<SceneObject/277abfbe-28ad-4fbd-b6ee-93958a1d4ba0>
   PrefabRemaps:
     - 277abfbe-28ad-4fbd-b6ee-93958a1d4ba0: 277abfbe-28ad-4fbd-4911-6c6a75e2b45f
@@ -88,6 +88,10 @@
     - b71057f0-7e57-4405-b538-c1b8051b31d0: b71057f0-7e57-4405-4ac7-3e47fae4ce2f
     - c3323031-3faf-4ce0-abcf-ae2f595b1bf5: c3323031-3faf-4ce0-5430-51d0a6a4e40a
     - f89a94fb-5a08-4c7c-a300-9f24eb3c35ad: f89a94fb-5a08-4c7c-5cff-60db14c3ca52
+    - 988a0eb0-968a-455d-9e53-af7b710c828e: 988a0eb0-968a-455d-9e53-1111-2222-333333333333
+    - 936c8713-2e86-441a-8ec3-09cc572ca6c5: 936c8713-2e86-441a-8ec3-1111-2222-333333333333
+    - f7863af3-69e6-49fe-9192-e62eaa9e911f: f7863af3-69e6-49fe-9192-1111-2222-333333333333
+    - 615d5620-81dc-4563-b4cb-5fed4727aaa6: 615d5620-81dc-4563-b4cb-1111-2222-333333333333
     - 7ee9b240-77f4-423a-9b75-4c180d7efb0b: 7ee9b240-77f4-423a-9b75-1111-2222-333333333333
     - 0bf6b7ea-d208-42e9-8078-8507c9b59d01: 0bf6b7ea-d208-42e9-8078-1111-2222-333333333333
     - b14c2e68-a4f1-47d7-8c20-b09b80371133: b14c2e68-a4f1-47d7-8c20-1111-2222-333333333333
@@ -102,8 +106,8 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> b114191c-8a72-4e0b-9921-3a873276c30b
-    - !<own> 7ee9b240-77f4-423a-9b75-4c180d7efb0b
-    - !<own> b14c2e68-a4f1-47d7-8c20-b09b80371133
+    - !<own> 988a0eb0-968a-455d-9e53-af7b710c828e
+    - !<own> f7863af3-69e6-49fe-9192-e62eaa9e911f
     - !<own> f89a94fb-5a08-4c7c-a300-9f24eb3c35ad
     - !<own> 76bedd5e-b6e7-49eb-b28b-0dbdb9e0e77f
     - !<own> a537c517-50d6-4e10-9cae-fa65d3d84f1d

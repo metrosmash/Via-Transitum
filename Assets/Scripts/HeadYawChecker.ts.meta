@@ -32,6 +32,7 @@
     cameraObject: false
     leftIndicator: false
     rightIndicator: false
+    showIndicators: false
     trafficDirector: false
   ScriptTypesHidden:
     {}
@@ -45,6 +46,7 @@
     - cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       leftIndicator: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       rightIndicator: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      showIndicators: false
       trafficDirector: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
@@ -53,4 +55,5 @@
     - // @input SceneObject cameraObject
     - // @input SceneObject leftIndicator
     - // @input SceneObject rightIndicator
+    - // @input bool showIndicators
     - // @input AssignableType_1 trafficDirector

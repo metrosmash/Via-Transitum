@@ -749,7 +749,7 @@
   PrefabRemaps:
     []
   Name: RightIndicator
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 260.000000, y: 40.000000, z: -250.000000}
@@ -846,7 +846,7 @@
   PrefabRemaps:
     []
   Name: LeftIndicator
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: -260.000000, y: 40.000000, z: -250.000000}
@@ -964,7 +964,7 @@
   Enabled: true
   ScriptAsset: !<reference> 0315232f-292d-49b6-965a-fda73fe06c85
   ScriptInputsDefault:
-    {}
+    showIndicators: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -972,6 +972,7 @@
       cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
       leftIndicator: !<reference.SceneObject> 972f270c-ef18-4182-92e2-a38a2b87fbfe
       rightIndicator: !<reference.SceneObject> 86c8753a-a3c5-4395-8aaa-3be59fcca302
+      showIndicators: false
       trafficDirector: !<MappingBased.AssignableType_1> a739491a-aa74-4ba9-886e-a4ae1ff4c95c
   ScriptTypes:
     "":

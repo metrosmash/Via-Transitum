@@ -20,6 +20,10 @@ export class HeadYawChecker extends BaseScriptComponent {
   @input
   rightIndicator: SceneObject;
 
+  // Set true to show the look left/right confirmation boxes again.
+  @input
+  showIndicators: boolean = false;
+
   @input
   trafficDirector: TrafficDirector;
 
@@ -47,6 +51,11 @@ export class HeadYawChecker extends BaseScriptComponent {
   }
 
   private refreshIndicators(now: number): void {
+    if (!this.showIndicators) {
+      this.leftIndicator.enabled = false;
+      this.rightIndicator.enabled = false;
+      return;
+    }
     this.leftIndicator.enabled = this.tracker.hasFreshCheck("left", now);
     this.rightIndicator.enabled = this.tracker.hasFreshCheck("right", now);
   }

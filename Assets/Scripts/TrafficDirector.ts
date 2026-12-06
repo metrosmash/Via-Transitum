@@ -31,6 +31,9 @@ export class TrafficDirector extends BaseScriptComponent {
   danfoMaterial: Material;
 
   @input
+  danfoPrefab: ObjectPrefab;
+
+  @input
   okadaMaterial: Material;
 
   @input
@@ -209,6 +212,17 @@ export class TrafficDirector extends BaseScriptComponent {
     if (kind === "car" && !isNull(this.carPrefab)) {
       const vehicle = this.carPrefab.instantiate(null);
       vehicle.name = "Vehicle-car";
+      vehicle.getTransform().setLocalPosition(
+        new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
+      );
+      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
+      return;
+    }
+
+    if (kind === "danfo" && !isNull(this.danfoPrefab)) {
+      const vehicle = this.danfoPrefab.instantiate(null);
+      vehicle.name = "Vehicle-danfo";
       vehicle.getTransform().setLocalPosition(
         new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
       );

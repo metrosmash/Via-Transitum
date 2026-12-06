@@ -33,6 +33,7 @@
     carMaterial: false
     carPrefab: false
     danfoMaterial: false
+    danfoPrefab: false
     okadaMaterial: false
     okadaPrefab: false
   ScriptTypesHidden:
@@ -48,6 +49,7 @@
       carMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       carPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       danfoMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      danfoPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       okadaMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       okadaPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
@@ -58,5 +60,6 @@
     - // @input Asset.Material carMaterial
     - // @input Asset.ObjectPrefab carPrefab
     - // @input Asset.Material danfoMaterial
+    - // @input Asset.ObjectPrefab danfoPrefab
     - // @input Asset.Material okadaMaterial
     - // @input Asset.ObjectPrefab okadaPrefab

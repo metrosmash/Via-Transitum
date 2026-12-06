@@ -19,6 +19,7 @@
     - !<own> 3037a0ff-8975-4cd6-83ee-85ed34ccb5f6
     - !<own> 4cfcaf83-65c1-41b7-a396-55ba225aa061
     - !<own> 5c5e7773-0d0e-4016-99ec-f7d9e97676fa
+    - !<own> d22ccd86-4508-4a90-94de-f164f6c40d04
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       []
@@ -657,7 +658,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 15.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 11.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -665,7 +666,7 @@
     []
   Components:
     - !<own> bf3769d0-03fc-4978-aa84-180249fd1c9b
-    - !<own> e12e0308-969c-4a6d-89b1-3788386e5679
+    - !<own> 805f9dda-455d-4024-bb63-db997fd74489
 - !<RenderMeshVisual/4a718688-7412-411c-bc45-647e2ace1140>
   PrefabRemaps:
     []
@@ -713,7 +714,7 @@
     Scale: {x: 120.000000, y: 40.000000, z: 20.000000}
     HasSegmentScaleCompensation: false
   Children:
-    - !<own> 494f6b8b-ff53-4d4a-997c-0daa93902b59
+    []
   Components:
     - !<own> de59fd9b-deb5-4da8-9d79-a6cb7601787a
     - !<own> a0298fb8-1e50-45ec-a80a-ed53adb0bb46
@@ -1038,6 +1039,25 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<ColliderComponent/805f9dda-455d-4024-bb63-db997fd74489>
+  PrefabRemaps:
+    []
+  Name: Physics Collider
+  Enabled: true
+  Shape: !<Box>
+    FitVisual: false
+    Size: {x: 130.000000, y: 50.000000, z: 30.000000}
+  Matter: !<reference> 00000000-0000-0000-0000-000000000000
+  Filter: !<reference> 00000000-0000-0000-0000-000000000000
+  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
+  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableSmoothing: false
+  PositionTension: 30.000000
+  RotationTension: 30.000000
+  ForceCompound: false
+  ExcludeFromParentCompounding: false
+  Intangible: false
+  ShowCollider: false
 - !<ScriptComponent/854fd6a5-a4eb-4c10-a258-d837c2333ead>
   PrefabRemaps:
     []
@@ -1479,7 +1499,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 48.000000
+  FontSize: 64.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:
@@ -1523,21 +1543,21 @@
     OffsetX: 0.250000
     OffsetY: 0.250000
   Background: !<BackgroundSettings>
-    Enabled: false
+    Enabled: true
     Fill: !<TextFill>
       Mode: Solid
-      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.250000}
       Texture: !<reference> 00000000-0000-0000-0000-000000000000
       ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
       TileCount: 5.000000
       TileZone: Rect
       TextureStretch: FitWidth
     Margins:
-      left: 0.000000
-      bottom: 0.000000
-      right: 0.000000
-      top: 0.000000
-    CornerRadius: 0.000000
+      left: 20.000000
+      bottom: 12.000000
+      right: 20.000000
+      top: 12.000000
+    CornerRadius: 12.000000
   AdvancedLayout: !<TextAdvancedLayout>
     ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
     LetterSpacing: 0.000000
@@ -1559,6 +1579,21 @@
   Children:
     - !<own> dfb7a12f-ed80-4a2c-95df-934635100b8e
     - !<own> 6ea34386-e5b5-4e21-874e-db826f1e95d6
+  Components:
+    []
+- !<SceneObject/d22ccd86-4508-4a90-94de-f164f6c40d04>
+  PrefabRemaps:
+    []
+  Name: WarningButton
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 20.000000, z: -150.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 494f6b8b-ff53-4d4a-997c-0daa93902b59
   Components:
     []
 - !<DeviceTracking/d255f7e5-889d-41b2-a53d-1b41ef23761d>
@@ -1827,25 +1862,6 @@
     - !<own> 12004bfa-ac99-4401-9ec6-1cd3e30ec993
   Components:
     []
-- !<ColliderComponent/e12e0308-969c-4a6d-89b1-3788386e5679>
-  PrefabRemaps:
-    []
-  Name: Physics Collider
-  Enabled: true
-  Shape: !<Sphere>
-    FitVisual: true
-    Radius: 6.000000
-  Matter: !<reference> 00000000-0000-0000-0000-000000000000
-  Filter: !<reference> 00000000-0000-0000-0000-000000000000
-  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
-  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
-  EnableSmoothing: false
-  PositionTension: 30.000000
-  RotationTension: 30.000000
-  ForceCompound: false
-  ExcludeFromParentCompounding: false
-  Intangible: false
-  ShowCollider: false
 - !<Text/e3f22053-cf16-47b5-ab84-2d6d1f87018d>
   PrefabRemaps:
     []

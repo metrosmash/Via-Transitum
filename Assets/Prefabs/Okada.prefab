@@ -19,7 +19,7 @@
   ShadowDensity: 1.000000
   Materials:
     - !<reference> 26fe32c1-b408-498d-8cda-ddff1d13043a
-  Mesh: !<reference> dcaf3d0d-c958-4dd4-8314-1eff65f51f4f
+  Mesh: !<reference> 770f04b1-69c5-4d38-8b20-26ace8fb8daf
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
   BlendNormals: false
@@ -39,7 +39,7 @@
   ShadowDensity: 1.000000
   Materials:
     - !<reference> 26fe32c1-b408-498d-8cda-ddff1d13043a
-  Mesh: !<reference> dcaf3d0d-c958-4dd4-8314-1eff65f51f4f
+  Mesh: !<reference> 770f04b1-69c5-4d38-8b20-26ace8fb8daf
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
   BlendNormals: false
@@ -124,7 +124,7 @@
   ShadowDensity: 1.000000
   Materials:
     - !<reference> 26fe32c1-b408-498d-8cda-ddff1d13043a
-  Mesh: !<reference> dcaf3d0d-c958-4dd4-8314-1eff65f51f4f
+  Mesh: !<reference> 770f04b1-69c5-4d38-8b20-26ace8fb8daf
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
   BlendNormals: false
@@ -264,7 +264,7 @@
   ShadowDensity: 1.000000
   Materials:
     - !<reference> 26fe32c1-b408-498d-8cda-ddff1d13043a
-  Mesh: !<reference> dcaf3d0d-c958-4dd4-8314-1eff65f51f4f
+  Mesh: !<reference> 770f04b1-69c5-4d38-8b20-26ace8fb8daf
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
   BlendNormals: false

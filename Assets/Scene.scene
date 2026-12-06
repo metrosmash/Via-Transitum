@@ -369,41 +369,6 @@
     - !<own> 6c0e7134-446b-440f-b392-a3cc87c65402
   Components:
     []
-- !<SceneObject/1a303468-553f-4748-9c12-750c4bbf2139>
-  PrefabRemaps:
-    []
-  Name: Zebra2
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -150.000000, y: 1.000000, z: -230.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 40.000000, y: 1.000000, z: 100.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> a75acb17-2af1-4605-b34f-f74d9b9901bb
-- !<RenderMeshVisual/1c080779-6021-4d40-ac04-b21f96096fe5>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<SceneObject/1c66d17c-e5da-49cf-8b23-1109b9dd9d1a>
   PrefabRemaps:
     []
@@ -499,26 +464,6 @@
   ScriptTypes:
     "":
       {}
-- !<RenderMeshVisual/24f5191f-1fd8-432f-a558-fd4361072e98>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<ScriptComponent/2862c2f9-f365-4c7b-9721-e434eb234b51>
   PrefabRemaps:
     []
@@ -581,26 +526,6 @@
     []
   Components:
     - !<own> 4fb4fdba-cb1c-45ed-8678-b17dd6860f3d
-- !<RenderMeshVisual/35415edf-7c2b-44d5-8809-863fc11f9fe7>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<RenderMeshVisual/373acd5c-60a6-4118-b692-e8d32b7f3d47>
   PrefabRemaps:
     []
@@ -745,21 +670,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<SceneObject/4b25059f-18a1-4fc5-a8f8-dad8a702d4e5>
-  PrefabRemaps:
-    []
-  Name: Zebra4
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 50.000000, y: 1.000000, z: -230.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 40.000000, y: 1.000000, z: 100.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 35415edf-7c2b-44d5-8809-863fc11f9fe7
 - !<SceneObject/4cf09707-4644-4f75-9b5b-e899ecf7c907>
   PrefabRemaps:
     []
@@ -831,51 +741,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<SceneObject/5427fd75-ba80-4b84-8399-0e888bdc424a>
-  PrefabRemaps:
-    []
-  Name: Zebra6
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 250.000000, y: 1.000000, z: -230.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 40.000000, y: 1.000000, z: 100.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 24f5191f-1fd8-432f-a558-fd4361072e98
-- !<SceneObject/558eb032-0c4e-42b1-9ce4-e0be83aad470>
-  PrefabRemaps:
-    []
-  Name: Zebra5
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 150.000000, y: 1.000000, z: -230.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 40.000000, y: 1.000000, z: 100.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> fc82a497-d999-4aa5-a8f7-899b459802fd
-- !<SceneObject/55aa127d-521c-486e-9826-1de1010b92f6>
-  PrefabRemaps:
-    []
-  Name: Zebra3
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -50.000000, y: 1.000000, z: -230.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 40.000000, y: 1.000000, z: 100.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 922f304a-de4d-4459-8d9e-3b4d90967b25
 - !<SceneObject/5b512b6c-15ae-4091-ba63-91fa17821d8f>
   PrefabRemaps:
     []
@@ -909,12 +774,6 @@
     - !<own> 7d04fc51-155c-4e5c-b1bf-4b35c83dde38
     - !<own> 920247a7-fc2c-4d49-bfc7-f9b70dfd9318
     - !<own> 1e7e9975-f2aa-4ca2-bed3-a1114a85f7a6
-    - !<own> be05c275-00a9-44f4-b330-aa3735242534
-    - !<own> 1a303468-553f-4748-9c12-750c4bbf2139
-    - !<own> 55aa127d-521c-486e-9826-1de1010b92f6
-    - !<own> 4b25059f-18a1-4fc5-a8f8-dad8a702d4e5
-    - !<own> 558eb032-0c4e-42b1-9ce4-e0be83aad470
-    - !<own> 5427fd75-ba80-4b84-8399-0e888bdc424a
     - !<own> 5cc704b7-367c-42eb-b5d0-1531142aed96
     - !<own> b273b4de-e98e-40ed-8802-2d7e99ccc8c3
     - !<own> dab8e087-9135-49dd-a2f8-d07622179ddd
@@ -1280,26 +1139,6 @@
     []
   Components:
     - !<own> 09b67370-239a-4121-8458-46a16cc67f01
-- !<RenderMeshVisual/922f304a-de4d-4459-8d9e-3b4d90967b25>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<ScriptComponent/92c2791c-89db-469e-83a5-06eae214634f>
   PrefabRemaps:
     []
@@ -1470,26 +1309,6 @@
   ScriptTypes:
     "":
       {}
-- !<RenderMeshVisual/a75acb17-2af1-4605-b34f-f74d9b9901bb>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<SceneObject/a942bcde-a247-4de4-9c7d-60ca172ca41d>
   PrefabRemaps:
     []
@@ -1625,21 +1444,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<SceneObject/be05c275-00a9-44f4-b330-aa3735242534>
-  PrefabRemaps:
-    []
-  Name: Zebra1
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -250.000000, y: 1.000000, z: -230.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 40.000000, y: 1.000000, z: 100.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 1c080779-6021-4d40-ac04-b21f96096fe5
 - !<SceneObject/ca936556-31c2-4569-ba14-b545eedc9be8>
   PrefabRemaps:
     []
@@ -2169,26 +1973,6 @@
   ScriptTypes:
     "":
       {}
-- !<RenderMeshVisual/fc82a497-d999-4aa5-a8f7-899b459802fd>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<SceneObject/fe785c97-bf06-4b8c-99ab-7907eff97558>
   PrefabRemaps:
     []

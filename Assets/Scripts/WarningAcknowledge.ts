@@ -74,16 +74,18 @@ export class WarningAcknowledge extends BaseScriptComponent {
   }
 
   private acknowledge(): void {
-    if (this.done) {
-      return;
-    }
-    this.done = true;
-    print("WarningAcknowledge: acknowledged, hiding warning");
-    if (!isNull(this.warningText)) {
-      this.warningText.enabled = false;
-    }
-    if (!isNull(this.acknowledgeButton)) {
-      this.acknowledgeButton.enabled = false;
+    // The bus emit stays outside the done guard: emitWarningAcknowledged is
+    // idempotent, and a repeated tap must still reach a SessionDirector that
+    // subscribed late (e.g. tap landed during a lens reset).
+    if (!this.done) {
+      this.done = true;
+      print("WarningAcknowledge: acknowledged, hiding warning");
+      if (!isNull(this.warningText)) {
+        this.warningText.enabled = false;
+      }
+      if (!isNull(this.acknowledgeButton)) {
+        this.acknowledgeButton.enabled = false;
+      }
     }
     emitWarningAcknowledged();
   }

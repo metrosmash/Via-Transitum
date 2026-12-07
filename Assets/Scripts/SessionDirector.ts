@@ -1,26 +1,17 @@
 /** SessionDirector: the complete learning loop — observe, one crossing
  * signal, freeze-and-explain feedback, short summary, restart. */
 
-import { judgeCrossing, FeedbackCase } from "./ViaTransitum/feedbackDirector";
+import { judgeCrossing } from "./ViaTransitum/feedbackDirector";
 import { createSession, Session } from "./ViaTransitum/session";
 import { HeadYawChecker } from "./HeadYawChecker";
 import { CrossingSignal } from "./CrossingSignal";
 import { TrafficDirector } from "./TrafficDirector";
 import { onWarningAcknowledged } from "./ViaTransitum/warningBus";
+import { createBeatTimer, BeatTimer } from "./ViaTransitum/beatTimer";
 
-const FEEDBACK_COPY: Record<FeedbackCase, string> = {
-  good: "Well waited. Both ways checked, gap long enough.",
-  "missed-side": "Check the other side too. Look left AND right.",
-  "stale-checks": "Check again. Look left and right just before crossing.",
-  "short-gap": "Gap too short. Wait for a longer gap.",
-};
-
-const TIP_COPY: Record<FeedbackCase, string> = {
-  good: "Tip: keep checking both ways every time.",
-  "missed-side": "Tip: left, then right, then decide.",
-  "stale-checks": "Tip: checks fade — signal right after looking.",
-  "short-gap": "Tip: count to four — no car at the mark.",
-};
+/** Beat between the starting status and traffic: the learner reads the
+ * acknowledgement before vehicles appear. */
+const BEAT_SECONDS: number = 2;
 
 @component
 export class SessionDirector extends BaseScriptComponent {
@@ -47,6 +38,7 @@ export class SessionDirector extends BaseScriptComponent {
 
   private session: Session = createSession();
   private warned: boolean = false;
+  private beat: BeatTimer = createBeatTimer();
 
   onAwake(): void {
     this.feedbackText.enabled = false;
@@ -63,24 +55,22 @@ export class SessionDirector extends BaseScriptComponent {
   }
 
   private onWarningAcknowledged(): void {
-    print("SessionDirector: warning acknowledged, starting traffic");
+    print("SessionDirector: warning acknowledged, status then traffic");
     this.dismissWarning();
-    this.traffic.start();
-    this.signal.setButtonVisible(true);
+    this.signal.showStatus("Acknowledged — sim starting now");
+    this.beat.arm(getTime(), BEAT_SECONDS);
   }
 
   private dismissWarning(): void {
     if (!this.warned) {
       this.warned = true;
       this.warningText.enabled = false;
-      // A crossing signal while the warning is up counts as dismissal:
-      // the user is already interacting, so let traffic flow.
-      this.traffic.start();
+      this.signal.showStatus("Acknowledged — sim starting now");
+      this.beat.arm(getTime(), BEAT_SECONDS);
     }
     if (!isNull(this.warningConfirmButton)) {
       this.warningConfirmButton.enabled = false;
     }
-    this.signal.setButtonVisible(true);
   }
 
   private onSignal(now: number): void {
@@ -103,31 +93,26 @@ export class SessionDirector extends BaseScriptComponent {
     });
     this.session.onSignalAccepted(feedbackCase);
     this.traffic.freeze();
-    this.showFeedback(feedbackCase, now);
+    this.showFeedback();
   }
 
-  private showFeedback(feedbackCase: FeedbackCase, now: number): void {
-    const feedback = this.feedbackText.getComponent("Text");
-    if (!isNull(feedback)) {
-      feedback.text = FEEDBACK_COPY[feedbackCase];
-    }
-    const summary = this.summaryText.getComponent("Text");
-    if (!isNull(summary)) {
-      const checks =
-        (this.checker.hasFreshCheck("left", now) ? "L✓ " : "L✗ ") +
-        (this.checker.hasFreshCheck("right", now) ? "R✓" : "R✗");
-      summary.text = checks + "  |  " + TIP_COPY[feedbackCase];
-    }
-    this.feedbackText.enabled = true;
-    this.summaryText.enabled = true;
+  private showFeedback(): void {
+    this.signal.showStatus("Acknowledged — checking…");
   }
 
-  private onUpdate(): void {}
+  private onUpdate(): void {
+    if (this.beat.isDue(getTime())) {
+      this.beat.cancel();
+      this.traffic.start();
+      this.signal.setButtonVisible(true);
+    }
+  }
 
   private restart(): void {
     this.session.restart();
     this.traffic.clearVehicles();
     this.traffic.unfreeze();
+    this.beat.cancel();
     this.signal.resetForNewLoop();
     this.feedbackText.enabled = false;
     this.summaryText.enabled = false;

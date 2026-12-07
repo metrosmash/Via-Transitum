@@ -1,9 +1,13 @@
 /** CrossingSignal: mid-air pinch anywhere on glasses, with a big fallback
  * button in the preview. One signal per loop via the signal gate, with
- * immediate pressed-state feedback. */
+ * immediate status-line feedback on the PressedFeedback text pill. */
 
 import { DEBOUNCE_SECONDS, createSignalGate, SignalGate } from "./ViaTransitum/signalGate";
 import { IK } from "InteractionKit.lspkg/IK";
+
+/** How long the status pill pulses after an accepted press. Decoupled from
+ * the debounce gate: the gate stays at 1 s, the visible pulse lasts 2 s. */
+export const FLASH_SECONDS: number = 2;
 
 /** Minimal surface of an SIK Interactable used by this script.
  * The text pill is the button: its collider lives on the CrossPill child. */
@@ -11,6 +15,17 @@ type PinchTarget = {
   colliders: ColliderComponent[];
   onTriggerStart: { add(callback: () => void): unknown };
 };
+
+/** Minimal surface of the Text status pill (text plus background fill). */
+type StatusPill = {
+  enabled: boolean;
+  text: string;
+  textFill: { color: vec4 };
+  backgroundSettings: { fill: { color: vec4 } };
+};
+
+const STATUS_BG: vec4 = new vec4(1, 1, 1, 0.25);
+const STATUS_BG_FLASH: vec4 = new vec4(1, 0.9, 0.2, 0.9);
 
 @component
 export class CrossingSignal extends BaseScriptComponent {
@@ -24,7 +39,7 @@ export class CrossingSignal extends BaseScriptComponent {
   public onSignal: ((now: number) => void) | null = null;
 
   private gate: SignalGate = createSignalGate();
-  private feedbackUntil: number = -Infinity;
+  private flashUntil: number = -Infinity;
 
   onAwake(): void {
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
@@ -55,7 +70,7 @@ export class CrossingSignal extends BaseScriptComponent {
       print("CrossingSignal: no collider under " + this.fallbackButton.name);
     }
     interactable.onTriggerStart.add(() => this.trySignal());
-    this.pressedFeedback.enabled = false;
+    this.hideStatus();
   }
 
   private trySignal(): void {
@@ -63,23 +78,70 @@ export class CrossingSignal extends BaseScriptComponent {
     if (!this.gate.signal(now)) {
       return;
     }
-    this.pressedFeedback.enabled = true;
-    this.feedbackUntil = now + DEBOUNCE_SECONDS;
+    this.pulseStatus(now);
     if (this.onSignal !== null) {
       this.onSignal(now);
     }
   }
 
+  /** Shows a status line on the pill (stays until hidden or replaced). */
+  public showStatus(text: string): void {
+    const pill = this.statusPill();
+    if (isNull(pill)) {
+      return;
+    }
+    if (!isNull(this.pressedFeedback)) {
+      this.pressedFeedback.enabled = true;
+    }
+    pill.text = text;
+    pill.enabled = true;
+  }
+
+  /** Hides the status pill. */
+  public hideStatus(): void {
+    if (isNull(this.pressedFeedback)) {
+      return;
+    }
+    this.pressedFeedback.enabled = false;
+  }
+
+  private statusPill(): StatusPill | null {
+    if (isNull(this.pressedFeedback)) {
+      print("CrossingSignal: pressedFeedback input is null");
+      return null;
+    }
+    const pill = this.pressedFeedback.getComponent("Text") as unknown as StatusPill;
+    if (isNull(pill)) {
+      print("CrossingSignal: status pill needs a Text component");
+      return null;
+    }
+    return pill;
+  }
+
+  private pulseStatus(now: number): void {
+    const pill = this.statusPill();
+    if (isNull(pill)) {
+      return;
+    }
+    pill.enabled = true;
+    pill.backgroundSettings.fill.color = STATUS_BG_FLASH;
+    this.flashUntil = now + FLASH_SECONDS;
+  }
+
   private onUpdate(): void {
-    if (this.pressedFeedback.enabled && getTime() >= this.feedbackUntil) {
-      this.pressedFeedback.enabled = false;
+    if (this.flashUntil > -Infinity && getTime() >= this.flashUntil) {
+      this.flashUntil = -Infinity;
+      const pill = this.statusPill();
+      if (!isNull(pill)) {
+        pill.backgroundSettings.fill.color = STATUS_BG;
+      }
     }
   }
 
   public resetForNewLoop(): void {
     this.gate.reset();
-    this.pressedFeedback.enabled = false;
-    this.feedbackUntil = -Infinity;
+    this.hideStatus();
+    this.flashUntil = -Infinity;
   }
 
   private findColliderInChildren(root: SceneObject): ColliderComponent {

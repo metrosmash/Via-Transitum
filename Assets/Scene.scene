@@ -14,10 +14,10 @@
     - !<own> 4931b4d2-7e33-4800-82c3-3d4cd06d0db7
     - !<own> fe785c97-bf06-4b8c-99ab-7907eff97558
     - !<own> 949ac03e-ed65-4e9d-a463-89764b60172b
-    - !<own> 6370c27d-c256-40cf-9821-f92a23ff4a55
     - !<own> 3037a0ff-8975-4cd6-83ee-85ed34ccb5f6
     - !<own> 5c5e7773-0d0e-4016-99ec-f7d9e97676fa
     - !<own> 039a103b-9da0-489f-b47c-80180dd4e581
+    - !<own> ad928f5b-cfaf-4aa7-ad9f-9512ccf9cd2c
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       []
@@ -300,26 +300,6 @@
     - !<own> 5ed65ff1-e928-4c9f-b4ba-b91e8023a0aa
   Components:
     - !<own> 53d44356-0f55-4c2d-8021-49fbf86445ca
-- !<RenderMeshVisual/087c288a-b313-406a-8540-2505e98a05d7>
-  PrefabRemaps:
-    []
-  Name: Render Mesh Visual
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Materials:
-    - !<reference> a3c9f216-e142-40bc-8953-20eec4731201
-  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
-  Skin: !<reference> 00000000-0000-0000-0000-000000000000
-  BlendShapesEnabled: true
-  BlendNormals: false
-  BlendShapes:
-    {}
 - !<RenderMeshVisual/09b67370-239a-4121-8458-46a16cc67f01>
   PrefabRemaps:
     []
@@ -801,6 +781,22 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<ScriptComponent/522c25c9-193f-44ca-b502-73930bcc5d88>
+  PrefabRemaps:
+    []
+  Name: MessagingBridge
+  Enabled: true
+  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<ColliderComponent/53d44356-0f55-4c2d-8021-49fbf86445ca>
   PrefabRemaps:
     []
@@ -824,7 +820,7 @@
   PrefabRemaps:
     []
   Name: FeedbackText
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: -200.000000}
@@ -948,56 +944,91 @@
   ScriptTypes:
     "":
       {}
-- !<ColliderComponent/632d62ed-8c53-47ce-99ca-3ad32a7b668b>
+- !<Text/65c98c36-f86f-4227-9074-60482cf19671>
   PrefabRemaps:
     []
-  Name: Physics Collider
+  Name: Text
   Enabled: true
-  Shape: !<Sphere>
-    FitVisual: true
-    Radius: 6.000000
-  Matter: !<reference> 00000000-0000-0000-0000-000000000000
-  Filter: !<reference> 00000000-0000-0000-0000-000000000000
-  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
-  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
-  EnableSmoothing: false
-  PositionTension: 30.000000
-  RotationTension: 30.000000
-  ForceCompound: false
-  ExcludeFromParentCompounding: false
-  Intangible: false
-  ShowCollider: false
-- !<SceneObject/6370c27d-c256-40cf-9821-f92a23ff4a55>
-  PrefabRemaps:
-    []
-  Name: LEAF Plugin Bridge
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 6af7f787-e986-42a7-b9e9-69ac76629d3c
-- !<ScriptComponent/6af7f787-e986-42a7-b9e9-69ac76629d3c>
-  PrefabRemaps:
-    []
-  Name: MessagingBridge
-  Enabled: true
-  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
-  ScriptInputsDefault:
-    {}
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      {}
-  ScriptTypes:
-    "":
-      {}
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Text: SAFE TO CROSS
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
+  Editable: false
+  ShowEditingPreview: true
+  TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
+  SizeToFit: false
+  FontSize: 800.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
+  LayoutRect:
+    left: -7.500000
+    bottom: -2.250000
+    right: 7.500000
+    top: 2.250000
+  DebugRenderLayoutRect: false
+  OverflowVertical: Overflow
+  OverflowHorizontal: Overflow
+  Fill: !<TextFill>
+    Mode: Solid
+    Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+    Texture: !<reference> 00000000-0000-0000-0000-000000000000
+    ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    TileCount: 5.000000
+    TileZone: Rect
+    TextureStretch: FitWidth
+  BlendMode: PremultipliedAlphaAuto
+  Outline: !<OutlineSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Size: 0.250000
+  Dropshadow: !<DropshadowSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    OffsetX: 0.250000
+    OffsetY: 0.250000
+  Background: !<BackgroundSettings>
+    Enabled: true
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.250000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Margins:
+      left: 20.000000
+      bottom: 12.000000
+      right: 20.000000
+      top: 12.000000
+    CornerRadius: 12.000000
+  AdvancedLayout: !<TextAdvancedLayout>
+    ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+    LetterSpacing: 0.000000
+    LineSpacing: 1.000000
+    CapitalizationOverride: None
+  DepthTest: false
+  TwoSided: false
 - !<SceneObject/6c0e7134-446b-440f-b392-a3cc87c65402>
   PrefabRemaps:
     []
@@ -1167,6 +1198,22 @@
     []
   Components:
     - !<own> 87e9c502-219a-4674-9d07-b0ed01f63809
+- !<SceneObject/87a351fa-7838-4679-98de-c057bd4aaf1c>
+  PrefabRemaps:
+    []
+  Name: CrossPill
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 11.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 65c98c36-f86f-4227-9074-60482cf19671
+    - !<own> 939ba2fa-c19f-42c2-bfef-38f3a578ebe2
 - !<RenderMeshVisual/87e9c502-219a-4674-9d07-b0ed01f63809>
   PrefabRemaps:
     []
@@ -1268,22 +1315,40 @@
   ScriptTypes:
     "":
       {}
+- !<ColliderComponent/939ba2fa-c19f-42c2-bfef-38f3a578ebe2>
+  PrefabRemaps:
+    []
+  Name: Physics Collider
+  Enabled: true
+  Shape: !<Box>
+    FitVisual: false
+    Size: {x: 130.000000, y: 50.000000, z: 30.000000}
+  Matter: !<reference> 00000000-0000-0000-0000-000000000000
+  Filter: !<reference> 00000000-0000-0000-0000-000000000000
+  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
+  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableSmoothing: false
+  PositionTension: 30.000000
+  RotationTension: 30.000000
+  ForceCompound: false
+  ExcludeFromParentCompounding: false
+  Intangible: false
+  ShowCollider: false
 - !<SceneObject/93b7bae5-f3b8-476a-82b4-0216dad4b8cb>
   PrefabRemaps:
     []
   Name: CrossButton
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 80.000000, z: -150.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 120.000000, y: 60.000000, z: 20.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> 87a351fa-7838-4679-98de-c057bd4aaf1c
   Components:
-    - !<own> 087c288a-b313-406a-8540-2505e98a05d7
-    - !<own> 632d62ed-8c53-47ce-99ca-3ad32a7b668b
+    []
 - !<RenderMeshVisual/945f4e3b-1515-46af-b16e-90456e2633e4>
   PrefabRemaps:
     []
@@ -1475,7 +1540,7 @@
   PrefabRemaps:
     []
   Name: SummaryText
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -60.000000, z: -200.000000}
@@ -1506,6 +1571,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/ad928f5b-cfaf-4aa7-ad9f-9512ccf9cd2c>
+  PrefabRemaps:
+    []
+  Name: LEAF Plugin Bridge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 522c25c9-193f-44ca-b502-73930bcc5d88
 - !<RenderMeshVisual/afc42880-23a3-4f21-a8a2-2b1e7cf87329>
   PrefabRemaps:
     []
@@ -1906,7 +1986,7 @@
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
   EnableRichText: false
   SizeToFit: false
-  FontSize: 600.000000
+  FontSize: 450.000000
   FontSource: !<reference> 00000000-0000-0000-0000-000000000000
   PreferredStyle: Regular
   LayoutRect:

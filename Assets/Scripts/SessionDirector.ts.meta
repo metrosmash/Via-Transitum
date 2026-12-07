@@ -34,7 +34,6 @@
     signal: false
     summaryText: false
     traffic: false
-    warningAcknowledge: false
     warningConfirmButton: false
     warningText: false
   ScriptTypesHidden:
@@ -53,7 +52,6 @@
       feedbackText: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       summaryText: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       warningConfirmButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
-      warningAcknowledge: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -65,4 +63,3 @@
     - // @input SceneObject feedbackText
     - // @input SceneObject summaryText
     - // @input SceneObject warningConfirmButton
-    - // @input AssignableType_4 warningAcknowledge

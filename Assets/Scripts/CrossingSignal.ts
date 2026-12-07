@@ -5,7 +5,8 @@
 import { DEBOUNCE_SECONDS, createSignalGate, SignalGate } from "./ViaTransitum/signalGate";
 import { IK } from "InteractionKit.lspkg/IK";
 
-/** Minimal surface of an SIK Interactable used by this script. */
+/** Minimal surface of an SIK Interactable used by this script.
+ * The text pill is the button: its collider lives on the CrossPill child. */
 type PinchTarget = {
   colliders: ColliderComponent[];
   onTriggerStart: { add(callback: () => void): unknown };
@@ -32,15 +33,26 @@ export class CrossingSignal extends BaseScriptComponent {
     handData.getHand("left").onPinchDown.add(() => this.trySignal());
     handData.getHand("right").onPinchDown.add(() => this.trySignal());
 
+    // Mouse fallback for Preview testing: SIK Interactables only fire on
+    // hand pinches, which a mouse click never produces.
+    this.createEvent("TouchStartEvent").bind(() => this.trySignal());
+
+    this.setButtonVisible(false);
     const interactableType = requireType(
       "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable"
     ) as keyof ComponentNameMap;
     const interactable = this.fallbackButton.createComponent(
       interactableType
     ) as unknown as PinchTarget;
-    const collider = this.fallbackButton.getComponent("ColliderComponent");
+    // The pill's collider lives on the CrossPill child, not the button root —
+    // walk the subtree the same way WarningAcknowledge does.
+    const collider =
+      this.fallbackButton.getComponent("ColliderComponent") ??
+      this.findColliderInChildren(this.fallbackButton);
     if (!isNull(collider)) {
       interactable.colliders = [collider];
+    } else {
+      print("CrossingSignal: no collider under " + this.fallbackButton.name);
     }
     interactable.onTriggerStart.add(() => this.trySignal());
     this.pressedFeedback.enabled = false;
@@ -68,5 +80,36 @@ export class CrossingSignal extends BaseScriptComponent {
     this.gate.reset();
     this.pressedFeedback.enabled = false;
     this.feedbackUntil = -Infinity;
+  }
+
+  private findColliderInChildren(root: SceneObject): ColliderComponent {
+    let found: ColliderComponent = null;
+    const walk = (obj: SceneObject): void => {
+      if (isNull(obj) || !isNull(found)) {
+        return;
+      }
+      const collider = obj.getComponent("ColliderComponent");
+      if (!isNull(collider)) {
+        found = collider;
+        return;
+      }
+      for (let i = 0; i < obj.getChildrenCount(); i++) {
+        walk(obj.getChild(i));
+        if (!isNull(found)) {
+          return;
+        }
+      }
+    };
+    walk(root);
+    return found;
+  }
+
+  /** Shows or hides the fallback button (hidden until the sim starts). */
+  public setButtonVisible(visible: boolean): void {
+    if (isNull(this.fallbackButton)) {
+      print("CrossingSignal: fallbackButton input is null");
+      return;
+    }
+    this.fallbackButton.enabled = visible;
   }
 }

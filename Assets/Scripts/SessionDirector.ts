@@ -82,6 +82,11 @@ export class SessionDirector extends BaseScriptComponent {
       this.dismissWarning();
       return;
     }
+    // A press during the starting beat is too early: the road isn't live
+    // yet, so judging it would freeze an empty road. Ignore it.
+    if (this.beat.isArmed()) {
+      return;
+    }
     if (this.session.phase === "feedback") {
       this.restart();
       return;
@@ -105,6 +110,7 @@ export class SessionDirector extends BaseScriptComponent {
       this.beat.cancel();
       this.traffic.start();
       this.signal.setButtonVisible(true);
+      this.signal.hideStatus();
     }
   }
 

@@ -18,7 +18,7 @@
     - !<own> 3037a0ff-8975-4cd6-83ee-85ed34ccb5f6
     - !<own> 5c5e7773-0d0e-4016-99ec-f7d9e97676fa
     - !<own> 039a103b-9da0-489f-b47c-80180dd4e581
-    - !<own> 4cfb4831-a661-470e-9a93-13f587a29d6a
+    - !<own> 1a9e7f32-f43e-4555-91d7-1732a226b8ab
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       []
@@ -287,7 +287,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 20.000000, z: -150.000000}
+    Position: {x: 0.000000, y: 20.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -346,7 +346,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 20.000000, z: -150.000000}
+    Position: {x: 0.000000, y: 20.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -386,6 +386,21 @@
     - !<own> 6c0e7134-446b-440f-b392-a3cc87c65402
   Components:
     []
+- !<SceneObject/1a9e7f32-f43e-4555-91d7-1732a226b8ab>
+  PrefabRemaps:
+    []
+  Name: LEAF Plugin Bridge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f5c0d76b-fe86-4d9d-9085-8ae81c160ad3
 - !<SceneObject/1c66d17c-e5da-49cf-8b23-1109b9dd9d1a>
   PrefabRemaps:
     []
@@ -1028,21 +1043,6 @@
     []
   Components:
     - !<own> 5e665470-c275-4f7a-a9e0-a419c79f5e1a
-- !<SceneObject/4cfb4831-a661-470e-9a93-13f587a29d6a>
-  PrefabRemaps:
-    []
-  Name: LEAF Plugin Bridge
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> eeb3af49-c431-43d3-b875-91f2e26d8a04
 - !<RenderMeshVisual/4fb4fdba-cb1c-45ed-8678-b17dd6860f3d>
   PrefabRemaps:
     []
@@ -1104,7 +1104,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: -200.000000}
+    Position: {x: 0.000000, y: 0.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1408,7 +1408,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 130.000000, z: -150.000000}
+    Position: {x: 0.000000, y: 130.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1516,7 +1516,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 260.000000, y: 40.000000, z: -250.000000}
+    Position: {x: 260.000000, y: 40.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 30.000000, y: 30.000000, z: 10.000000}
     HasSegmentScaleCompensation: false
@@ -1687,7 +1687,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 80.000000, z: -150.000000}
+    Position: {x: 0.000000, y: 80.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1772,7 +1772,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -260.000000, y: 40.000000, z: -250.000000}
+    Position: {x: -260.000000, y: 40.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 30.000000, y: 30.000000, z: 10.000000}
     HasSegmentScaleCompensation: false
@@ -1974,7 +1974,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -60.000000, z: -200.000000}
+    Position: {x: 0.000000, y: -60.000000, z: -258.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -2771,22 +2771,6 @@
   BlendNormals: false
   BlendShapes:
     {}
-- !<ScriptComponent/eeb3af49-c431-43d3-b875-91f2e26d8a04>
-  PrefabRemaps:
-    []
-  Name: MessagingBridge
-  Enabled: true
-  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
-  ScriptInputsDefault:
-    {}
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      {}
-  ScriptTypes:
-    "":
-      {}
 - !<ScriptComponent/eec88a15-d084-46fd-b3df-0e40a8b8a58c>
   PrefabRemaps:
     []
@@ -2876,6 +2860,22 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<ScriptComponent/f5c0d76b-fe86-4d9d-9085-8ae81c160ad3>
+  PrefabRemaps:
+    []
+  Name: MessagingBridge
+  Enabled: true
+  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<ScriptComponent/f60b016f-700e-438e-8e2c-f7f36b146183>
   PrefabRemaps:
     []

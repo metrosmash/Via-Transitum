@@ -1,7 +1,7 @@
-/** TrafficDirector: spawns and moves proxy vehicles on two lanes.
+/** TrafficDirector: spawns and moves proxy vehicles across the road lanes.
  * Exposes current gap-rule readings and a freeze for feedback. */
 
-import { TRAFFIC_TUNING, ROAD_Y, VEHICLE_SIZE, VEHICLE_COLOR, VehicleKind } from "./ViaTransitum/trafficTuning";
+import { TRAFFIC_TUNING, ROAD_Y, VEHICLE_SIZE, VEHICLE_COLOR, DESIRED_PACE, PICKUP_TUNING, adjacentLaneIndexes, VehicleKind } from "./ViaTransitum/trafficTuning";
 import type { VehicleReading } from "./ViaTransitum/gapRule";
 import type { CheckSide } from "./ViaTransitum/checkTracker";
 
@@ -10,6 +10,11 @@ type Vehicle = {
   lane: number;
   targetLane: number;
   speed: number;
+  /** Pace the vehicle wants to cruise at; the lane clamps it. Danfo
+   * dawdle, cars run the middle, okada push for the fast lane. */
+  desiredSpeed: number;
+  /** Seconds left stopped for a danfo pickup; 0 means not stopping. */
+  pickupTimer: number;
   kind: VehicleKind;
   baseColor: vec3;
 };
@@ -71,7 +76,12 @@ export class TrafficDirector extends BaseScriptComponent {
   }
 
   private updateSpawns(dt: number): void {
+    // Every run starts in an entry lane (lane 1); vehicles migrate
+    // outward to faster lanes on their own. Only entry lanes spawn.
     for (let lane = 0; lane < TRAFFIC_TUNING.lanes.length; lane++) {
+      if (!TRAFFIC_TUNING.lanes[lane].entry) {
+        continue;
+      }
       this.spawnTimers[lane] -= dt;
       if (this.spawnTimers[lane] <= 0) {
         if (this.spawnClear(lane)) {
@@ -103,16 +113,22 @@ export class TrafficDirector extends BaseScriptComponent {
   }
 
   private updateMotion(dt: number): void {
-    // One-way road, no rear-ending: a blocked driver pulls into the other
-    // lane to overtake, then pulls back once clear. Lane changes glide
+    // The lane gives the speed: each vehicle cruises at its desired pace
+    // clamped to its current lane's band, and drifts outward whenever the
+    // neighbor lane is clear and fits the pace better. A slow vehicle in a
+    // fast lane pulls inward; a fast vehicle stuck behind a dawdler pulls
+    // outward to overtake, then keeps circulating. Lane changes glide
     // sideways instead of snapping.
     const lanes = TRAFFIC_TUNING.lanes;
     for (const vehicle of this.vehicles) {
       const lane = lanes[vehicle.targetLane];
       const transform = vehicle.object.getTransform();
       const pos = transform.getLocalPosition();
+      if (this.updatePickup(vehicle, dt)) {
+        continue;
+      }
+      let speed = this.laneClampedSpeed(vehicle, vehicle.targetLane);
       const leader = this.leaderAhead(vehicle);
-      let speed = vehicle.speed;
       if (leader !== null) {
         const fx = pos.x;
         const lx = leader.object.getTransform().getLocalPosition().x;
@@ -120,22 +136,50 @@ export class TrafficDirector extends BaseScriptComponent {
           Math.abs(lx - fx) -
           (VEHICLE_SIZE[vehicle.kind].x + VEHICLE_SIZE[leader.kind].x) / 2;
         if (bumperGap < lane.minGapCm) {
-          const other = 1 - vehicle.targetLane;
-          if (vehicle.targetLane === vehicle.lane && this.laneClearFor(vehicle, other)) {
-            vehicle.targetLane = other;
-          } else {
-            speed = Math.min(speed, leader.speed);
+          speed = Math.min(speed, leader.speed);
+          if (vehicle.targetLane === vehicle.lane) {
+            // Blocked: try an adjacent lane, preferring the one that fits
+            // the pace best, before settling for the leader's crawl.
+            // Only lanes that allow this kind (okadas never take lane 4).
+            const options = adjacentLaneIndexes(vehicle.lane, lanes.length).filter(
+              (other) => this.laneFits(vehicle, other)
+            );
+            options.sort(
+              (a, b) =>
+                Math.abs(this.laneClampedSpeed(vehicle, b) - vehicle.desiredSpeed) -
+                Math.abs(this.laneClampedSpeed(vehicle, a) - vehicle.desiredSpeed)
+            );
+            if (options.length > 0) {
+              vehicle.targetLane = options[0];
+            }
           }
         }
         if (bumperGap <= 0) {
           speed = 0;
         }
-      } else if (vehicle.targetLane !== vehicle.lane) {
-        // Nothing ahead and we're on the passing lane: pull back home.
-        if (this.laneClearFor(vehicle, vehicle.lane)) {
-          vehicle.targetLane = vehicle.lane;
+      } else if (vehicle.targetLane === vehicle.lane) {
+        // Open road: drift to the adjacent lane that fits the pace best.
+        const options = adjacentLaneIndexes(vehicle.lane, lanes.length).filter(
+          (other) => this.laneFits(vehicle, other)
+        );
+        let best = vehicle.lane;
+        let bestFit = Math.abs(speed - vehicle.desiredSpeed);
+        for (const other of options) {
+          const fit = Math.abs(
+            this.laneClampedSpeed(vehicle, other) - vehicle.desiredSpeed
+          );
+          if (fit < bestFit - 1) {
+            best = other;
+            bestFit = fit;
+          }
         }
+        vehicle.targetLane = best;
+      } else if (this.laneClearFor(vehicle, vehicle.lane)) {
+        // Mid-glide with nothing ahead: settle back before chasing a lane
+        // further out, so vehicles don't skip lanes in one sweep.
+        vehicle.targetLane = vehicle.lane;
       }
+      vehicle.speed = speed;
       pos.x += lane.direction * speed * dt;
       const wrapX = TRAFFIC_TUNING.wrapX;
       if (pos.x > wrapX) {
@@ -143,10 +187,19 @@ export class TrafficDirector extends BaseScriptComponent {
       } else if (pos.x < -wrapX) {
         pos.x = wrapX;
       }
-      // Recycled to the far end: settle back to the home lane so wrapped
-      // vehicles don't pile onto the spawn area mid-overtake.
+      // Recycled to the far end: the run restarts at the entry lane, so
+      // settle home instead of piling onto the spawn area mid-overtake.
       if (Math.abs(pos.x - -lane.direction * wrapX) < lane.minGapCm) {
         vehicle.targetLane = vehicle.lane;
+        vehicle.lane = vehicle.targetLane;
+      }
+      // A finished glide becomes the new home lane: the pull-back rule is
+      // gone, circulation replaces it.
+      if (vehicle.targetLane !== vehicle.lane) {
+        const passZ = lanes[vehicle.targetLane].laneZ;
+        if (Math.abs(passZ - pos.z) <= 1) {
+          vehicle.lane = vehicle.targetLane;
+        }
       }
       const passZ = lanes[vehicle.targetLane].laneZ;
       if (Math.abs(passZ - pos.z) > 1) {
@@ -158,6 +211,38 @@ export class TrafficDirector extends BaseScriptComponent {
       }
       transform.setLocalPosition(pos);
     }
+  }
+
+  /** Pace the vehicle would run on `laneIndex`: desired pace clamped to
+   * the lane band (lanes set the ceiling, sluggish starts set the floor). */
+  private laneClampedSpeed(vehicle: Vehicle, laneIndex: number): number {
+    const lane = TRAFFIC_TUNING.lanes[laneIndex];
+    return Math.max(lane.minSpeed, Math.min(vehicle.desiredSpeed, lane.maxSpeed));
+  }
+
+  /** Danfo pickups on lane 1: a slow danfo may pull a brief stop for
+   * passengers, holding up the lane behind it. Returns true while stopped
+   * (caller skips the rest of motion for this frame). Pure trigger state
+   * lives on the vehicle; tuning lives in PICKUP_TUNING. */
+  private updatePickup(vehicle: Vehicle, dt: number): boolean {
+    if (vehicle.pickupTimer > 0) {
+      vehicle.pickupTimer -= dt;
+      vehicle.speed = 0;
+      return true;
+    }
+    if (
+      vehicle.kind === "danfo" &&
+      vehicle.lane === 0 &&
+      vehicle.speed > 0 &&
+      vehicle.speed < PICKUP_TUNING.slowBelowCmPerSec &&
+      Math.random() < PICKUP_TUNING.chance * dt
+    ) {
+      const [minStop, maxStop] = PICKUP_TUNING.stopSeconds;
+      vehicle.pickupTimer = minStop + Math.random() * (maxStop - minStop);
+      vehicle.speed = 0;
+      return true;
+    }
+    return false;
   }
 
   /** Nearest vehicle ahead of `follower` on its current target lane. */
@@ -179,6 +264,15 @@ export class TrafficDirector extends BaseScriptComponent {
       }
     }
     return best;
+  }
+
+  /** True when `vehicle` may move to `laneIndex`: the lane allows its
+   * kind (okadas never take lane 4) and it can sit there clear. */
+  private laneFits(vehicle: Vehicle, laneIndex: number): boolean {
+    if (!TRAFFIC_TUNING.lanes[laneIndex].kinds.includes(vehicle.kind)) {
+      return false;
+    }
+    return this.laneClearFor(vehicle, laneIndex);
   }
 
   /** True when `vehicle` can sit on `laneIndex` without hitting anyone there. */
@@ -203,8 +297,15 @@ export class TrafficDirector extends BaseScriptComponent {
   private spawnVehicle(laneIndex: number): void {
     const lane = TRAFFIC_TUNING.lanes[laneIndex];
     const kind = lane.kinds[Math.floor(Math.random() * lane.kinds.length)];
-    const speed =
-      lane.minSpeed + Math.random() * (lane.maxSpeed - lane.minSpeed);
+    // Desired pace comes from the kind, not the spawn lane: the lane
+    // clamps it (see laneClampedSpeed), and the vehicle migrates outward
+    // until a lane fits.
+    const pace = DESIRED_PACE[kind];
+    const desiredSpeed = pace.min + Math.random() * (pace.max - pace.min);
+    const speed = Math.max(
+      lane.minSpeed,
+      Math.min(desiredSpeed, lane.maxSpeed)
+    );
     const size = VEHICLE_SIZE[kind];
     const tuned = VEHICLE_COLOR[kind];
     const baseColor = new vec3(tuned.r, tuned.g, tuned.b);
@@ -220,7 +321,7 @@ const WORLD_SCALE = 2.0;
       );
       vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
       vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
-      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, kind, baseColor });
       return;
     }
 
@@ -232,7 +333,7 @@ const WORLD_SCALE = 2.0;
       );
       vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
       vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
-      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, kind, baseColor });
       return;
     }
 
@@ -244,7 +345,7 @@ const WORLD_SCALE = 2.0;
       );
       vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
       vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
-      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, kind, baseColor });
       return;
     }
 
@@ -264,7 +365,7 @@ const WORLD_SCALE = 2.0;
         : this.okadaMaterial;
     visual.mainMaterial = material;
 
-    this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, kind, baseColor });
+    this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, kind, baseColor });
   }
 
   /** Gap-rule readings: distance of each approaching vehicle to x=0. */

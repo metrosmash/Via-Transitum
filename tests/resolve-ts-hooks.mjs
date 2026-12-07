@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { dirname, resolve as resolvePath } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export async function resolve(specifier, context, nextResolve) {
@@ -10,13 +11,12 @@ export async function resolve(specifier, context, nextResolve) {
       error.code === "ERR_MODULE_NOT_FOUND" &&
       (specifier.startsWith("./") || specifier.startsWith("../"))
     ) {
-      const parentPath = fileURLToPath(context.parentURL);
-      const base = parentPath.slice(0, parentPath.lastIndexOf("\\") + 1);
+      const parentDir = dirname(fileURLToPath(context.parentURL));
       const candidates = specifier.endsWith(".js")
         ? [specifier.slice(0, -3) + ".ts"]
         : [specifier + ".ts"];
       for (const candidate of candidates) {
-        const full = base + candidate.slice(2).replaceAll("/", "\\");
+        const full = resolvePath(parentDir, candidate);
         if (existsSync(full)) {
           return { url: pathToFileURL(full).href, shortCircuit: true };
         }

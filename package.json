@@ -1,1 +1,1 @@
-{"scripts": {"test": "node --test --import ./tests/resolve-ts.mjs tests/"}, "type": "module"}
+{"scripts": {"test": "node --test --import ./tests/resolve-ts.mjs tests/*.test.js"}, "type": "module"}

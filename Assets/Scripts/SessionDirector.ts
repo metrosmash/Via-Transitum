@@ -55,6 +55,8 @@ export class SessionDirector extends BaseScriptComponent {
     if (!isNull(this.warningConfirmButton)) {
       this.warningConfirmButton.enabled = true;
     }
+    // The crossing button appears only once the sim is running.
+    this.signal.setButtonVisible(false);
     this.signal.onSignal = (now: number) => this.onSignal(now);
     onWarningAcknowledged(() => this.onWarningAcknowledged());
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
@@ -64,6 +66,7 @@ export class SessionDirector extends BaseScriptComponent {
     print("SessionDirector: warning acknowledged, starting traffic");
     this.dismissWarning();
     this.traffic.start();
+    this.signal.setButtonVisible(true);
   }
 
   private dismissWarning(): void {
@@ -77,10 +80,18 @@ export class SessionDirector extends BaseScriptComponent {
     if (!isNull(this.warningConfirmButton)) {
       this.warningConfirmButton.enabled = false;
     }
+    this.signal.setButtonVisible(true);
   }
 
   private onSignal(now: number): void {
-    this.dismissWarning();
+    // A signal while the warning is still up is just dismissal ("I
+    // understand"), not a crossing decision: start traffic and stop. Without
+    // this, one mouse-tap both starts and instantly freezes traffic, leaving
+    // a desolate road.
+    if (!this.warned) {
+      this.dismissWarning();
+      return;
+    }
     if (this.session.phase === "feedback") {
       this.restart();
       return;

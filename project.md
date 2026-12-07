@@ -94,7 +94,7 @@ This proves the core learning interaction and gives us a stable foundation to ad
 
 ## Hackathon Scope (First Version)
 
-- One road scene with two lanes each way.
+- One road scene with four lanes one way.
 - Three traffic types: cars, danfo, and okada, including wrong-way vehicles.
 - Head-orientation checks, a hand or supported device input for the crossing decision, and waiting measured by the simulation.
 - One good outcome and one bad outcome per mode, plus the end summary.

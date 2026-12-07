@@ -19,7 +19,7 @@ docs(scene): update scene docs
 test(scene): add validation tests for scene component
 refactor(scene): extract scene engine`
 2. if you are commiting a snapshot to git use the --no gpg command
-3. make Atomic Commits 
+3. make Atomic Commits
 
 <!-- BEGIN Lens Studio managed AGENTS block -->
 

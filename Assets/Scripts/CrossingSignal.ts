@@ -45,6 +45,7 @@ export class CrossingSignal extends BaseScriptComponent {
   public onRetry: (() => void) | null = null;
 
   private gate: SignalGate = createSignalGate();
+  private retryGate: SignalGate = createSignalGate();
   private flashUntil: number = -Infinity;
 
   onAwake(): void {
@@ -69,7 +70,9 @@ export class CrossingSignal extends BaseScriptComponent {
 
   private tryRetry(): void {
     const now = getTime();
-    if (!this.gate.signal(now)) {
+    // The retry pill has its own debounce: it is pressed right after the
+    // cross signal, so sharing the cross gate would swallow it.
+    if (!this.retryGate.signal(now)) {
       return;
     }
     this.pulseStatus(now);
@@ -172,6 +175,7 @@ export class CrossingSignal extends BaseScriptComponent {
 
   public resetForNewLoop(): void {
     this.gate.reset();
+    this.retryGate.reset();
     this.hideStatus();
     this.flashUntil = -Infinity;
   }

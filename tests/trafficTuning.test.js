@@ -9,6 +9,8 @@ import {
   DESIRED_PACE,
   PICKUP_TUNING,
   adjacentLaneIndexes,
+  danfoDriftDirection,
+  danfoMayStop,
 } from "../Assets/Scripts/ViaTransitum/trafficTuning.ts";
 
 describe("four-lane traffic profile", () => {
@@ -71,6 +73,44 @@ describe("lane access by kind", () => {
     for (const kind of ["car", "danfo", "okada"]) {
       assert.ok(TRAFFIC_TUNING.lanes[0].kinds.includes(kind));
     }
+  });
+});
+
+describe("danfo one-stop lifecycle", () => {
+  it("pushes outward until it has been out", () => {
+    assert.equal(danfoDriftDirection("danfo", 0, false, false), 1);
+    assert.equal(danfoDriftDirection("danfo", 1, false, false), 1);
+  });
+
+  it("heads back only after reaching lane 3+", () => {
+    assert.equal(danfoDriftDirection("danfo", 2, true, false), -1);
+    assert.equal(danfoDriftDirection("danfo", 1, true, false), -1);
+  });
+
+  it("holds lane 1 for the pickup once back", () => {
+    assert.equal(danfoDriftDirection("danfo", 0, true, false), 0);
+  });
+
+  it("leaves other kinds and finished danfo to the pace drift", () => {
+    assert.equal(danfoDriftDirection("car", 0, false, false), null);
+    assert.equal(danfoDriftDirection("okada", 2, true, false), null);
+    assert.equal(danfoDriftDirection("danfo", 1, true, true), null);
+  });
+
+  it("never stops on the way out", () => {
+    assert.equal(danfoMayStop("danfo", 0, 80, false, false), false);
+  });
+
+  it("stops at most once", () => {
+    assert.equal(danfoMayStop("danfo", 0, 80, true, true), false);
+  });
+
+  it("stops in lane 1 once back, while slow", () => {
+    assert.equal(danfoMayStop("danfo", 0, 80, false, true), true);
+    assert.equal(danfoMayStop("danfo", 1, 80, false, true), false);
+    assert.equal(danfoMayStop("danfo", 0, 0, false, true), false);
+    assert.equal(danfoMayStop("danfo", 0, 200, false, true), false);
+    assert.equal(danfoMayStop("car", 0, 80, false, true), false);
   });
 });
 

@@ -25,8 +25,10 @@ or gap-rule changes.
 
 ## Testing Decisions
 
-- Node: lane count/order/direction plus `adjacentLaneIndexes` edge and
-  middle cases (`tests/trafficTuning.test.js`).
+- Node: lane count/order/direction, entry-lane-only spawns, rising pace
+  bands, `adjacentLaneIndexes` edges, danfo one-stop lifecycle
+  (`danfoDriftDirection` push-out/come-back/hold + `danfoMayStop` gates)
+  — all in `tests/trafficTuning.test.js`.
 - Existing suites stay green (`gapRule` unchanged by design).
 - Live: lens resets with zero errors; top-down capture shows the wider
   road with dividers under each lane gap.

@@ -105,6 +105,47 @@ export const VEHICLE_SIZE: Record<VehicleKind, { x: number; y: number; z: number
   okada: { x: 180, y: 120, z: 80 },
 };
 
+/** Danfo lifecycle: a fresh danfo pushes outward to the outer lanes, then
+ * heads back to lane 1 for its single pickup stop, then cruises normally.
+ * Returns +1 (step outward), -1 (step inward), 0 (hold this lane for the
+ * pickup roll), or null (no preference: normal pace-fit drift). Pure
+ * helper: unit-testable without the scene. */
+export function danfoDriftDirection(
+  kind: VehicleKind,
+  lane: number,
+  reachedOuter: boolean,
+  hasStopped: boolean
+): 1 | -1 | 0 | null {
+  if (kind !== "danfo" || hasStopped) {
+    return null;
+  }
+  if (!reachedOuter) {
+    return 1;
+  }
+  return lane === 0 ? 0 : -1;
+}
+
+/** Whether a danfo may start its pickup stop now. The random roll stays
+ * with the caller; this gates everything else: one stop per run, lane 1
+ * only, and only after the danfo has reached the outer lanes and come
+ * back (never on the way out). Pure helper. */
+export function danfoMayStop(
+  kind: VehicleKind,
+  lane: number,
+  speedCmPerSec: number,
+  hasStopped: boolean,
+  reachedOuter: boolean
+): boolean {
+  return (
+    kind === "danfo" &&
+    lane === 0 &&
+    !hasStopped &&
+    reachedOuter &&
+    speedCmPerSec > 0 &&
+    speedCmPerSec < PICKUP_TUNING.slowBelowCmPerSec
+  );
+}
+
 /** Lane indexes next to `laneIndex` (passing lanes for an overtake glide).
  * Pure helper: unit-testable without the scene. */
 export function adjacentLaneIndexes(laneIndex: number, laneCount: number): number[] {

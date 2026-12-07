@@ -34,7 +34,7 @@ export const TRAFFIC_TUNING: { lanes: LaneTuning[]; wrapX: number } = {  lanes: 
       direction: -1,
       minSpeed: 60,
       maxSpeed: 90,
-      spawnEvery: 1.6,
+      spawnEvery: 3.2,
       minGapCm: 700,
       kinds: ["car", "danfo", "okada"],
       entry: true,
@@ -144,6 +144,39 @@ export function danfoMayStop(
     speedCmPerSec > 0 &&
     speedCmPerSec < PICKUP_TUNING.slowBelowCmPerSec
   );
+}
+
+/** One-way vehicle tuning: a share of spawns run against traffic on lane 1
+ * only (opposite direction), never entering lanes 2-4. After a while they
+ * veer off into the grass on the learner side and despawn. */
+export const ONEWAY_TUNING: {
+  /** Share of spawns that are one-way vehicles (0-1). */
+  share: number;
+  /** Kind mix weights for one-way spawns (normalized at roll time). */
+  kindWeights: Record<VehicleKind, number>;
+  /** Seconds on the road before veering into the grass. */
+  veerAfterSeconds: [number, number];
+  /** Cm toward the learner (+Z) past lane 1 where they leave the road. */
+  veerOffZ: number;
+} = {
+  share: 0.2,
+  kindWeights: { okada: 70, danfo: 20, car: 10 },
+  veerAfterSeconds: [8, 15],
+  veerOffZ: 150,
+};
+
+/** Rolls a one-way kind from the weight mix. Pure helper. */
+export function rollOnewayKind(random: () => number = Math.random): VehicleKind {
+  const weights = ONEWAY_TUNING.kindWeights;
+  const total = weights.okada + weights.danfo + weights.car;
+  const roll = random() * total;
+  if (roll < weights.okada) {
+    return "okada";
+  }
+  if (roll < weights.okada + weights.danfo) {
+    return "danfo";
+  }
+  return "car";
 }
 
 /** Lane indexes next to `laneIndex` (passing lanes for an overtake glide).

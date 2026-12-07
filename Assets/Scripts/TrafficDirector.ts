@@ -1,7 +1,7 @@
 /** TrafficDirector: spawns and moves proxy vehicles across the road lanes.
  * Exposes current gap-rule readings and a freeze for feedback. */
 
-import { TRAFFIC_TUNING, ROAD_Y, VEHICLE_SIZE, VEHICLE_COLOR, DESIRED_PACE, PICKUP_TUNING, adjacentLaneIndexes, danfoDriftDirection, danfoMayStop, VehicleKind } from "./ViaTransitum/trafficTuning";
+import { TRAFFIC_TUNING, ROAD_Y, VEHICLE_SIZE, VEHICLE_COLOR, DESIRED_PACE, PICKUP_TUNING, ONEWAY_TUNING, adjacentLaneIndexes, danfoDriftDirection, danfoMayStop, rollOnewayKind, VehicleKind } from "./ViaTransitum/trafficTuning";
 import type { VehicleReading } from "./ViaTransitum/gapRule";
 import type { CheckSide } from "./ViaTransitum/checkTracker";
 
@@ -21,6 +21,11 @@ type Vehicle = {
   hasStopped: boolean;
   kind: VehicleKind;
   baseColor: vec3;
+  /** One-way runners: stay on lane 1 against traffic, then veer off into
+   * the grass on the learner side. Never drift to lanes 2-4. */
+  oneway: boolean;
+  /** Seconds left on the road before veering; only read when oneway. */
+  veerTimer: number;
 };
 
 const SPOTLIGHT_BOOST: number = 0.6;
@@ -129,6 +134,10 @@ export class TrafficDirector extends BaseScriptComponent {
       const transform = vehicle.object.getTransform();
       const pos = transform.getLocalPosition();
       if (this.updatePickup(vehicle, dt)) {
+        continue;
+      }
+      if (vehicle.oneway) {
+        this.updateOneway(vehicle, dt);
         continue;
       }
       let speed = this.laneClampedSpeed(vehicle, vehicle.targetLane);
@@ -249,6 +258,87 @@ export class TrafficDirector extends BaseScriptComponent {
     }
   }
 
+  /** One-way runners: lane 1 only, against traffic (+X). They wait when
+   * blocked while the blocker sidesteps to lane 2, then veer into the
+   * grass on the learner side and despawn. Returns nothing; removes the
+   * vehicle when it leaves the road. */
+  private updateOneway(vehicle: Vehicle, dt: number): void {
+    const transform = vehicle.object.getTransform();
+    const pos = transform.getLocalPosition();
+    vehicle.veerTimer -= dt;
+    if (vehicle.veerTimer <= 0) {
+      // Veer into the grass: drift toward the learner past lane 1.
+      pos.z += Math.min(ONEWAY_TUNING.veerOffZ - pos.z, 120 * dt);
+      pos.x += 200 * dt;
+      transform.setLocalPosition(pos);
+      if (pos.z >= ONEWAY_TUNING.veerOffZ - 1) {
+        this.removeVehicle(vehicle);
+      }
+      return;
+    }
+    let speed = this.laneClampedSpeed(vehicle, 0);
+    const leader = this.leaderAheadOneway(vehicle);
+    if (leader !== null) {
+      const fx = pos.x;
+      const lx = leader.object.getTransform().getLocalPosition().x;
+      const bumperGap =
+        Math.abs(lx - fx) -
+        (VEHICLE_SIZE[vehicle.kind].x + VEHICLE_SIZE[leader.kind].x) / 2;
+      const lane = TRAFFIC_TUNING.lanes[0];
+      if (bumperGap < lane.minGapCm) {
+        // Wait: hold position while the blocker moves to lane 2.
+        speed = 0;
+        if (!leader.oneway && leader.targetLane === leader.lane) {
+          const options = adjacentLaneIndexes(leader.lane, TRAFFIC_TUNING.lanes.length).filter(
+            (other) => other > leader.lane && this.laneFits(leader, other)
+          );
+          if (options.length > 0) {
+            leader.targetLane = Math.min(...options);
+          }
+        }
+      }
+      if (bumperGap <= 0) {
+        speed = 0;
+      }
+    }
+    vehicle.speed = speed;
+    pos.x += speed * dt;
+    const wrapX = TRAFFIC_TUNING.wrapX;
+    if (pos.x > wrapX) {
+      pos.x = -wrapX;
+    }
+    transform.setLocalPosition(pos);
+  }
+
+  /** Nearest vehicle ahead of a one-way runner: ahead means further along
+   * +X, the opposite of the lane direction. */
+  private leaderAheadOneway(follower: Vehicle): Vehicle | null {
+    const fx = follower.object.getTransform().getLocalPosition().x;
+    let best: Vehicle | null = null;
+    let bestDist = Infinity;
+    for (const other of this.vehicles) {
+      if (other === follower || other.targetLane !== follower.targetLane) {
+        continue;
+      }
+      const ox = other.object.getTransform().getLocalPosition().x;
+      const dist = ox - fx;
+      if (dist > 0 && dist < bestDist) {
+        bestDist = dist;
+        best = other;
+      }
+    }
+    return best;
+  }
+
+  /** Removes a vehicle that left the road (one-way veer-off). */
+  private removeVehicle(vehicle: Vehicle): void {
+    vehicle.object.destroy();
+    const index = this.vehicles.indexOf(vehicle);
+    if (index >= 0) {
+      this.vehicles.splice(index, 1);
+    }
+  }
+
   /** Pace the vehicle would run on `laneIndex`: desired pace clamped to
    * the lane band (lanes set the ceiling, sluggish starts set the floor). */
   private laneClampedSpeed(vehicle: Vehicle, laneIndex: number): number {
@@ -262,6 +352,11 @@ export class TrafficDirector extends BaseScriptComponent {
    * Gating lives in danfoMayStop; the rate roll and tuning in
    * PICKUP_TUNING. */
   private updatePickup(vehicle: Vehicle, dt: number): boolean {
+    // One-way danfo never stop for pickups: they run against traffic and
+    // only veer off into the grass.
+    if (vehicle.oneway) {
+      return false;
+    }
     if (vehicle.pickupTimer > 0) {
       vehicle.pickupTimer -= dt;
       vehicle.speed = 0;
@@ -339,7 +434,12 @@ export class TrafficDirector extends BaseScriptComponent {
 
   private spawnVehicle(laneIndex: number): void {
     const lane = TRAFFIC_TUNING.lanes[laneIndex];
-    const kind = lane.kinds[Math.floor(Math.random() * lane.kinds.length)];
+    // One-way runners spawn opposite the lane direction so they face
+    // oncoming traffic; share comes from ONEWAY_TUNING.
+    const oneway = Math.random() < ONEWAY_TUNING.share;
+    const kind = oneway
+      ? rollOnewayKind()
+      : lane.kinds[Math.floor(Math.random() * lane.kinds.length)];
     // Desired pace comes from the kind, not the spawn lane: the lane
     // clamps it (see laneClampedSpeed), and the vehicle migrates outward
     // until a lane fits.
@@ -352,6 +452,12 @@ export class TrafficDirector extends BaseScriptComponent {
     const size = VEHICLE_SIZE[kind];
     const tuned = VEHICLE_COLOR[kind];
     const baseColor = new vec3(tuned.r, tuned.g, tuned.b);
+    // One-way runners face +X against traffic, starting at the far end;
+    // normal traffic faces -X as before.
+    const spawnX = oneway ? TRAFFIC_TUNING.wrapX : -lane.direction * TRAFFIC_TUNING.wrapX;
+    const faceYaw = oneway ? 0 : Math.PI;
+    const [minVeer, maxVeer] = ONEWAY_TUNING.veerAfterSeconds;
+    const veerTimer = minVeer + Math.random() * (maxVeer - minVeer);
 
 /** World scale: prefab models are built small; spawn at life size. */
 const WORLD_SCALE = 2.0;
@@ -360,11 +466,11 @@ const WORLD_SCALE = 2.0;
       const vehicle = this.okadaPrefab.instantiate(null);
       vehicle.name = "Vehicle-okada";
       vehicle.getTransform().setLocalPosition(
-        new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
+        new vec3(spawnX, ROAD_Y, lane.laneZ)
       );
-      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, faceYaw, 0));
       vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
-      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor });
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor, oneway, veerTimer });
       return;
     }
 
@@ -372,11 +478,11 @@ const WORLD_SCALE = 2.0;
       const vehicle = this.carPrefab.instantiate(null);
       vehicle.name = "Vehicle-car";
       vehicle.getTransform().setLocalPosition(
-        new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
+        new vec3(spawnX, ROAD_Y, lane.laneZ)
       );
-      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, faceYaw, 0));
       vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
-      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor });
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor, oneway, veerTimer });
       return;
     }
 
@@ -384,17 +490,17 @@ const WORLD_SCALE = 2.0;
       const vehicle = this.danfoPrefab.instantiate(null);
       vehicle.name = "Vehicle-danfo";
       vehicle.getTransform().setLocalPosition(
-        new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y, lane.laneZ)
+        new vec3(spawnX, ROAD_Y, lane.laneZ)
       );
-      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, Math.PI, 0));
+      vehicle.getTransform().setLocalRotation(quat.fromEulerAngles(0, faceYaw, 0));
       vehicle.getTransform().setLocalScale(new vec3(WORLD_SCALE, WORLD_SCALE, WORLD_SCALE));
-      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor });
+      this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor, oneway, veerTimer });
       return;
     }
 
     const vehicle = global.scene.createSceneObject("Vehicle-" + kind);
     vehicle.getTransform().setLocalPosition(
-      new vec3(-lane.direction * TRAFFIC_TUNING.wrapX, ROAD_Y + size.y / 2, lane.laneZ)
+      new vec3(spawnX, ROAD_Y + size.y / 2, lane.laneZ)
     );
     vehicle.getTransform().setLocalScale(new vec3(size.x, size.y, size.z));
 
@@ -408,16 +514,18 @@ const WORLD_SCALE = 2.0;
         : this.okadaMaterial;
     visual.mainMaterial = material;
 
-    this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor });
+    this.vehicles.push({ object: vehicle, lane: laneIndex, targetLane: laneIndex, speed, desiredSpeed, pickupTimer: 0, reachedOuter: false, hasStopped: false, kind, baseColor, oneway, veerTimer });
   }
 
-  /** Gap-rule readings: distance of each approaching vehicle to x=0. */
+  /** Gap-rule readings: distance of each approaching vehicle to x=0.
+   * One-way runners approach from the opposite side, so flip the check. */
   public currentReadings(): VehicleReading[] {
     const readings: VehicleReading[] = [];
     for (const vehicle of this.vehicles) {
       const lane = TRAFFIC_TUNING.lanes[vehicle.lane];
       const x = vehicle.object.getTransform().getLocalPosition().x;
-      const approaching = lane.direction > 0 ? x < 0 : x > 0;
+      const direction = vehicle.oneway ? 1 : lane.direction;
+      const approaching = direction > 0 ? x < 0 : x > 0;
       if (approaching) {
         readings.push({ distanceCm: Math.abs(x), speedCmPerSec: vehicle.speed });
       }
@@ -430,7 +538,8 @@ const WORLD_SCALE = 2.0;
     for (const vehicle of this.vehicles) {
       const lane = TRAFFIC_TUNING.lanes[vehicle.lane];
       const x = vehicle.object.getTransform().getLocalPosition().x;
-      const approaching = lane.direction > 0 ? x < 0 : x > 0;
+      const direction = vehicle.oneway ? 1 : lane.direction;
+      const approaching = direction > 0 ? x < 0 : x > 0;
       const onSide =
         side !== null &&
         ((side === "left" && x < 0) || (side === "right" && x > 0));
@@ -441,7 +550,9 @@ const WORLD_SCALE = 2.0;
       for (const visual of visuals) {
         if (approaching && onSide) {
           const c = vehicle.baseColor;
-          const boost = (v: number) => Math.min(1, v + SPOTLIGHT_BOOST);
+          // Multiplicative highlight: preserves hue (a blue okada stays
+          // blue), unlike the old additive boost that washed it to white.
+          const boost = (v: number) => Math.min(1, v * (1 + SPOTLIGHT_BOOST));
           visual.mainPassOverrides = {
             baseColor: new vec4(boost(c.x), boost(c.y), boost(c.z), 1),
           };

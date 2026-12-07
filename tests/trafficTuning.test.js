@@ -8,9 +8,11 @@ import {
   TRAFFIC_TUNING,
   DESIRED_PACE,
   PICKUP_TUNING,
+  ONEWAY_TUNING,
   adjacentLaneIndexes,
   danfoDriftDirection,
   danfoMayStop,
+  rollOnewayKind,
 } from "../Assets/Scripts/ViaTransitum/trafficTuning.ts";
 
 describe("four-lane traffic profile", () => {
@@ -122,5 +124,30 @@ describe("adjacentLaneIndexes", () => {
   it("returns only the existing neighbor at each end", () => {
     assert.deepEqual(adjacentLaneIndexes(0, 4), [1]);
     assert.deepEqual(adjacentLaneIndexes(3, 4), [2]);
+  });
+});
+
+describe("one-way runners", () => {
+  it("take a fifth of spawns", () => {
+    assert.ok(ONEWAY_TUNING.share > 0 && ONEWAY_TUNING.share < 1);
+    assert.equal(ONEWAY_TUNING.share, 0.2);
+  });
+
+  it("mix okada-heavy kinds", () => {
+    assert.equal(ONEWAY_TUNING.kindWeights.okada, 70);
+    assert.equal(ONEWAY_TUNING.kindWeights.danfo, 20);
+    assert.equal(ONEWAY_TUNING.kindWeights.car, 10);
+  });
+
+  it("veer into the grass on the learner side past lane 1", () => {
+    assert.ok(ONEWAY_TUNING.veerOffZ > TRAFFIC_TUNING.lanes[0].laneZ);
+    const [minVeer, maxVeer] = ONEWAY_TUNING.veerAfterSeconds;
+    assert.ok(minVeer > 0 && maxVeer > minVeer);
+  });
+
+  it("rolls kinds from the mix", () => {
+    assert.equal(rollOnewayKind(() => 0), "okada");
+    assert.equal(rollOnewayKind(() => 0.75), "danfo");
+    assert.equal(rollOnewayKind(() => 0.95), "car");
   });
 });

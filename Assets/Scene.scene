@@ -252,7 +252,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -900.000000, y: 1.000000, z: -495.000000}
+    Position: {x: -900.000000, y: 1.000000, z: -870.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -339,6 +339,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/11111111-2222-4333-8444-555555555555>
+  PrefabRemaps:
+    []
+  Name: RetryButton
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 20.000000, z: -150.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 22222222-3333-4444-8555-666666666666
+  Components:
+    []
 - !<SceneObject/12004bfa-ac99-4401-9ec6-1cd3e30ec993>
   PrefabRemaps:
     []
@@ -489,6 +504,22 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<SceneObject/22222222-3333-4444-8555-666666666666>
+  PrefabRemaps:
+    []
+  Name: TryAgainPill
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 11.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 33333333-4444-4555-8666-777777777777
+    - !<own> 44444444-5555-4666-8777-888888888888
 - !<SceneObject/239ff84f-c7b0-411d-ac31-439f8ad42242>
   PrefabRemaps:
     []
@@ -496,7 +527,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -300.000000, y: 1.000000, z: -495.000000}
+    Position: {x: -300.000000, y: 1.000000, z: -870.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -531,6 +562,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/271cb022-6365-4d65-9b10-5b19fa729a86>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<ScriptComponent/2862c2f9-f365-4c7b-9721-e434eb234b51>
   PrefabRemaps:
     []
@@ -550,6 +601,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/2aa00534-609e-409f-ba73-c1ad3ce6ffdc>
+  PrefabRemaps:
+    []
+  Name: DashC7
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 1.000000, z: -685.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e8435d4b-2ce0-4dfc-b1a3-7834b5b3e7fd
 - !<RenderMeshVisual/2f13304c-42fd-4106-b9ca-05bc3906b331>
   PrefabRemaps:
     []
@@ -605,14 +671,114 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -137.000000, z: -305.000000}
+    Position: {x: 0.000000, y: -137.000000, z: -490.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 3000.000000, y: 20.000000, z: 1000.000000}
+    Scale: {x: 3400.000000, y: 20.000000, z: 1400.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> 4fb4fdba-cb1c-45ed-8678-b17dd6860f3d
+- !<Text/33333333-4444-4555-8666-777777777777>
+  PrefabRemaps:
+    []
+  Name: Text
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Text: TRY AGAIN
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
+  Editable: false
+  ShowEditingPreview: true
+  TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
+  SizeToFit: false
+  FontSize: 800.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
+  LayoutRect:
+    left: -7.500000
+    bottom: -2.250000
+    right: 7.500000
+    top: 2.250000
+  DebugRenderLayoutRect: false
+  OverflowVertical: Overflow
+  OverflowHorizontal: Overflow
+  Fill: !<TextFill>
+    Mode: Solid
+    Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+    Texture: !<reference> 00000000-0000-0000-0000-000000000000
+    ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    TileCount: 5.000000
+    TileZone: Rect
+    TextureStretch: FitWidth
+  BlendMode: PremultipliedAlphaAuto
+  Outline: !<OutlineSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Size: 0.250000
+  Dropshadow: !<DropshadowSettings>
+    Enabled: false
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    OffsetX: 0.250000
+    OffsetY: 0.250000
+  Background: !<BackgroundSettings>
+    Enabled: true
+    Fill: !<TextFill>
+      Mode: Solid
+      Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.250000}
+      Texture: !<reference> 00000000-0000-0000-0000-000000000000
+      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      TileCount: 5.000000
+      TileZone: Rect
+      TextureStretch: FitWidth
+    Margins:
+      left: 20.000000
+      bottom: 12.000000
+      right: 20.000000
+      top: 12.000000
+    CornerRadius: 12.000000
+  AdvancedLayout: !<TextAdvancedLayout>
+    ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
+    LetterSpacing: 0.000000
+    LineSpacing: 1.000000
+    CapitalizationOverride: None
+  DepthTest: false
+  TwoSided: false
+- !<SceneObject/3434d6ca-ba9d-42ca-92d7-9ec20645650d>
+  PrefabRemaps:
+    []
+  Name: DashB7
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -400.000000, y: 1.000000, z: -685.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9566610f-95fe-4dbc-92cf-b6f26c40eab7
 - !<RenderMeshVisual/373acd5c-60a6-4118-b692-e8d32b7f3d47>
   PrefabRemaps:
     []
@@ -688,6 +854,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/3ded5b54-3064-4825-a731-f667a8e7cd18>
+  PrefabRemaps:
+    []
+  Name: DashE6
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 800.000000, y: 1.000000, z: -495.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f56791f6-8898-4196-8dc8-1cf6714780fb
 - !<SceneObject/413e6069-255f-4929-9ba2-7b8faddeb981>
   PrefabRemaps:
     []
@@ -723,6 +904,25 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<ColliderComponent/44444444-5555-4666-8777-888888888888>
+  PrefabRemaps:
+    []
+  Name: Physics Collider
+  Enabled: true
+  Shape: !<Box>
+    FitVisual: false
+    Size: {x: 130.000000, y: 50.000000, z: 30.000000}
+  Matter: !<reference> 00000000-0000-0000-0000-000000000000
+  Filter: !<reference> 00000000-0000-0000-0000-000000000000
+  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
+  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableSmoothing: false
+  PositionTension: 30.000000
+  RotationTension: 30.000000
+  ForceCompound: false
+  ExcludeFromParentCompounding: false
+  Intangible: false
+  ShowCollider: false
 - !<RenderMeshVisual/48255387-adb7-4001-8886-8c70809e8592>
   PrefabRemaps:
     []
@@ -863,6 +1063,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/52d4b7e1-d7c6-413b-8acf-1fee92b92dd8>
+  PrefabRemaps:
+    []
+  Name: DashC6
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 1.000000, z: -495.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b05479d2-bebb-4491-934d-4188db64275b
 - !<ColliderComponent/53d44356-0f55-4c2d-8021-49fbf86445ca>
   PrefabRemaps:
     []
@@ -897,6 +1112,21 @@
     []
   Components:
     - !<own> e3f22053-cf16-47b5-ab84-2d6d1f87018d
+- !<SceneObject/5c1e8fe7-75dc-4b9d-bac3-c182d07c0ebb>
+  PrefabRemaps:
+    []
+  Name: DashA6
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -800.000000, y: 1.000000, z: -495.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c2e1c84f-addb-4aea-b992-16256ac23e85
 - !<SceneObject/5c5e7773-0d0e-4016-99ec-f7d9e97676fa>
   PrefabRemaps:
     []
@@ -923,6 +1153,16 @@
     - !<own> 239ff84f-c7b0-411d-ac31-439f8ad42242
     - !<own> 8a4ae2eb-d8f1-44a9-bde7-efe91ee3bfc5
     - !<own> e4cd1f59-75e2-4f3d-801b-f0c98099a999
+    - !<own> 5c1e8fe7-75dc-4b9d-bac3-c182d07c0ebb
+    - !<own> 9d967501-f46e-40da-83bb-543a019f41ac
+    - !<own> 52d4b7e1-d7c6-413b-8acf-1fee92b92dd8
+    - !<own> a207454b-d147-4538-bfef-292919fbaab7
+    - !<own> 3ded5b54-3064-4825-a731-f667a8e7cd18
+    - !<own> b25183aa-8756-45d0-b298-b0d04f346c3a
+    - !<own> 3434d6ca-ba9d-42ca-92d7-9ec20645650d
+    - !<own> 2aa00534-609e-409f-ba73-c1ad3ce6ffdc
+    - !<own> a8e0a656-876f-4a16-b1aa-21e66f6821ff
+    - !<own> af64772d-f38d-4271-9341-ef91caccdcbc
   Components:
     []
 - !<SceneObject/5cc704b7-367c-42eb-b5d0-1531142aed96>
@@ -1095,6 +1335,26 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<RenderMeshVisual/6b056494-645a-4154-8223-9e45171ceec3>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/6c0e7134-446b-440f-b392-a3cc87c65402>
   PrefabRemaps:
     []
@@ -1327,7 +1587,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 300.000000, y: 1.000000, z: -495.000000}
+    Position: {x: 300.000000, y: 1.000000, z: -870.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -1335,6 +1595,26 @@
     []
   Components:
     - !<own> 4a718688-7412-411c-bc45-647e2ace1140
+- !<RenderMeshVisual/8e44ee8a-fc35-4950-8823-7786c262c4c3>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/8ea3aceb-8ed9-420f-a71f-25c10b3e891c>
   PrefabRemaps:
     []
@@ -1450,6 +1730,26 @@
     []
   Components:
     - !<own> eec88a15-d084-46fd-b3df-0e40a8b8a58c
+- !<RenderMeshVisual/9566610f-95fe-4dbc-92cf-b6f26c40eab7>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/960bbde7-b306-4214-9b25-e600e7451adc>
   PrefabRemaps:
     []
@@ -1515,6 +1815,21 @@
     []
   Components:
     - !<own> 4305aea5-82f6-466f-99a1-9fdf88a35260
+- !<SceneObject/9d967501-f46e-40da-83bb-543a019f41ac>
+  PrefabRemaps:
+    []
+  Name: DashB6
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -400.000000, y: 1.000000, z: -495.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> beaf19ae-7691-4090-b7d3-340d18e51c59
 - !<SceneObject/9dbd28f8-2acb-44b2-8ac6-40cbd2c3f291>
   PrefabRemaps:
     []
@@ -1545,6 +1860,21 @@
     []
   Components:
     - !<own> 3a9232c1-1755-4728-bf12-00d554fecb74
+- !<SceneObject/a207454b-d147-4538-bfef-292919fbaab7>
+  PrefabRemaps:
+    []
+  Name: DashD6
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 400.000000, y: 1.000000, z: -495.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8e44ee8a-fc35-4950-8823-7786c262c4c3
 - !<SceneObject/a24f25e4-b55b-4c28-bde8-e4941d544c65>
   PrefabRemaps:
     []
@@ -1552,14 +1882,34 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -4.000000, z: -305.000000}
+    Position: {x: 0.000000, y: -4.000000, z: -490.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 2400.000000, y: 8.000000, z: 400.000000}
+    Scale: {x: 2400.000000, y: 8.000000, z: 770.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> bc8dcb01-c8f4-47af-a97d-756e3b94ddfd
+- !<RenderMeshVisual/a45cf2ed-e990-44cc-89d6-0c09fcc6bd3f>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/a6dff9bd-3d54-468d-b82a-f18f1a5f83c6>
   PrefabRemaps:
     []
@@ -1602,6 +1952,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/a8e0a656-876f-4a16-b1aa-21e66f6821ff>
+  PrefabRemaps:
+    []
+  Name: DashD7
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 400.000000, y: 1.000000, z: -685.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a45cf2ed-e990-44cc-89d6-0c09fcc6bd3f
 - !<SceneObject/a942bcde-a247-4de4-9c7d-60ca172ca41d>
   PrefabRemaps:
     []
@@ -1637,7 +2002,42 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/af64772d-f38d-4271-9341-ef91caccdcbc>
+  PrefabRemaps:
+    []
+  Name: DashE7
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 800.000000, y: 1.000000, z: -685.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 6b056494-645a-4154-8223-9e45171ceec3
 - !<RenderMeshVisual/afc42880-23a3-4f21-a8a2-2b1e7cf87329>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/b05479d2-bebb-4491-934d-4188db64275b>
   PrefabRemaps:
     []
   Name: Render Mesh Visual
@@ -1672,6 +2072,21 @@
     []
   Components:
     - !<own> e5ddf52f-98a0-4127-b55e-29912596ca02
+- !<SceneObject/b25183aa-8756-45d0-b298-b0d04f346c3a>
+  PrefabRemaps:
+    []
+  Name: DashA7
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -800.000000, y: 1.000000, z: -685.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 120.000000, y: 1.000000, z: 6.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 271cb022-6365-4d65-9b10-5b19fa729a86
 - !<SceneObject/b273b4de-e98e-40ed-8802-2d7e99ccc8c3>
   PrefabRemaps:
     []
@@ -1751,6 +2166,26 @@
   ShadowDensity: 1.000000
   Materials:
     - !<reference> e4aefc5d-5a60-42a1-8afd-b11678f302df
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/beaf19ae-7691-4090-b7d3-340d18e51c59>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
   Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
@@ -1842,6 +2277,26 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<RenderMeshVisual/c2e1c84f-addb-4aea-b992-16256ac23e85>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/ca936556-31c2-4569-ba14-b545eedc9be8>
   PrefabRemaps:
     []
@@ -2226,7 +2681,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 900.000000, y: 1.000000, z: -495.000000}
+    Position: {x: 900.000000, y: 1.000000, z: -870.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 600.000000, y: 1.000000, z: 6.000000}
     HasSegmentScaleCompensation: false
@@ -2258,6 +2713,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/e8435d4b-2ce0-4dfc-b1a3-7834b5b3e7fd>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/e8560871-f18c-4de9-86c9-67580c3e3dde>
   PrefabRemaps:
     []
@@ -2381,6 +2856,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/f56791f6-8898-4196-8dc8-1cf6714780fb>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 95a54b39-9bdf-4ff7-a461-9bd31b007f78
+  Mesh: !<reference> 0434a7ca-7be3-4e4e-acc6-0451071ddf5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<ScriptComponent/f60b016f-700e-438e-8e2c-f7f36b146183>
   PrefabRemaps:
     []
@@ -2413,144 +2908,3 @@
   Components:
     - !<own> 770dba9f-48e6-4176-a74e-66901a5827b4
     - !<own> 92c2791c-89db-469e-83a5-06eae214634f
-
-- !<SceneObject/11111111-2222-4333-8444-555555555555>
-  PrefabRemaps:
-    []
-  Name: RetryButton
-  Enabled: false
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 20.000000, z: -150.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    - !<own> 22222222-3333-4444-8555-666666666666
-  Components:
-    []
-
-- !<Text/33333333-4444-4555-8666-777777777777>
-  PrefabRemaps:
-    []
-  Name: Text
-  Enabled: true
-  RenderOrder: 0
-  StretchMode: Stretch
-  VerticalAlignment: Center
-  HorizontalAlignment: Center
-  MeshShadowMode: None
-  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-  ShadowDensity: 1.000000
-  Text: TRY AGAIN
-  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
-  Editable: false
-  ShowEditingPreview: true
-  TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
-  EnableRichText: false
-  SizeToFit: false
-  FontSize: 800.000000
-  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
-  PreferredStyle: Regular
-  LayoutRect:
-    left: -7.500000
-    bottom: -2.250000
-    right: 7.500000
-    top: 2.250000
-  DebugRenderLayoutRect: false
-  OverflowVertical: Overflow
-  OverflowHorizontal: Overflow
-  Fill: !<TextFill>
-    Mode: Solid
-    Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
-    Texture: !<reference> 00000000-0000-0000-0000-000000000000
-    ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-    TileCount: 5.000000
-    TileZone: Rect
-    TextureStretch: FitWidth
-  BlendMode: PremultipliedAlphaAuto
-  Outline: !<OutlineSettings>
-    Enabled: false
-    Fill: !<TextFill>
-      Mode: Solid
-      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
-      Texture: !<reference> 00000000-0000-0000-0000-000000000000
-      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-      TileCount: 5.000000
-      TileZone: Rect
-      TextureStretch: FitWidth
-    Size: 0.250000
-  Dropshadow: !<DropshadowSettings>
-    Enabled: false
-    Fill: !<TextFill>
-      Mode: Solid
-      Color: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
-      Texture: !<reference> 00000000-0000-0000-0000-000000000000
-      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-      TileCount: 5.000000
-      TileZone: Rect
-      TextureStretch: FitWidth
-    OffsetX: 0.250000
-    OffsetY: 0.250000
-  Background: !<BackgroundSettings>
-    Enabled: true
-    Fill: !<TextFill>
-      Mode: Solid
-      Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.250000}
-      Texture: !<reference> 00000000-0000-0000-0000-000000000000
-      ColorTint: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-      TileCount: 5.000000
-      TileZone: Rect
-      TextureStretch: FitWidth
-    Margins:
-      left: 20.000000
-      bottom: 12.000000
-      right: 20.000000
-      top: 12.000000
-    CornerRadius: 12.000000
-  AdvancedLayout: !<TextAdvancedLayout>
-    ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000
-    LetterSpacing: 0.000000
-    LineSpacing: 1.000000
-    CapitalizationOverride: None
-  DepthTest: false
-  TwoSided: false
-
-
-- !<ColliderComponent/44444444-5555-4666-8777-888888888888>
-  PrefabRemaps:
-    []
-  Name: Physics Collider
-  Enabled: true
-  Shape: !<Box>
-    FitVisual: false
-    Size: {x: 130.000000, y: 50.000000, z: 30.000000}
-  Matter: !<reference> 00000000-0000-0000-0000-000000000000
-  Filter: !<reference> 00000000-0000-0000-0000-000000000000
-  OverlapFilter: !<reference> 00000000-0000-0000-0000-000000000000
-  WorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
-  EnableSmoothing: false
-  PositionTension: 30.000000
-  RotationTension: 30.000000
-  ForceCompound: false
-  ExcludeFromParentCompounding: false
-  Intangible: false
-  ShowCollider: false
-
-
-- !<SceneObject/22222222-3333-4444-8555-666666666666>
-  PrefabRemaps:
-    []
-  Name: TryAgainPill
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 11.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 33333333-4444-4555-8666-777777777777
-    - !<own> 44444444-5555-4666-8777-888888888888

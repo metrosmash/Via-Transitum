@@ -5,6 +5,7 @@ import {
   findSceneObjectsByName,
   sleep,
 } from "Leaf.lspkg/Utils/common/Utils";
+import { ViaTransitumLeafInteractor } from "./ViaTransitumLeafInteractor";
 
 function vehicleNames(): string[] {
   const names: string[] = [];
@@ -19,6 +20,9 @@ function vehicleNames(): string[] {
 @component
 export class TrafficFlowsScenario extends Scenario {
   async run(): Promise<void> {
+    // Traffic stays parked until the warning is dismissed.
+    const interactor = new ViaTransitumLeafInteractor();
+    await interactor.dismissWarning();
     await sleep(4000);
     const before = vehicleNames();
     expect(before.length > 0).toBe(true);

@@ -11,4 +11,14 @@ export class ViaTransitumLeafInteractor extends DefaultLeafInteractor {
     await this.trigger(button);
     await sleep(300);
   }
+
+  async dismissWarning(): Promise<void> {
+    const dialog = findInteractablesByName("WarningDialog", undefined, true)[0];
+    if (!dialog) {
+      // Already dismissed (e.g. a prior tap).
+      return;
+    }
+    await this.trigger(dialog);
+    await sleep(300);
+  }
 }

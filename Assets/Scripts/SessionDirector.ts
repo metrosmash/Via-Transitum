@@ -6,6 +6,7 @@ import { createSession, Session } from "./ViaTransitum/session";
 import { HeadYawChecker } from "./HeadYawChecker";
 import { CrossingSignal } from "./CrossingSignal";
 import { TrafficDirector } from "./TrafficDirector";
+import { onWarningAcknowledged } from "./ViaTransitum/warningBus";
 
 const FEEDBACK_COPY: Record<FeedbackCase, string> = {
   good: "Well waited. Both ways checked, gap long enough.",
@@ -55,13 +56,23 @@ export class SessionDirector extends BaseScriptComponent {
       this.warningConfirmButton.enabled = true;
     }
     this.signal.onSignal = (now: number) => this.onSignal(now);
+    onWarningAcknowledged(() => this.onWarningAcknowledged());
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
+  }
+
+  private onWarningAcknowledged(): void {
+    print("SessionDirector: warning acknowledged, starting traffic");
+    this.dismissWarning();
+    this.traffic.start();
   }
 
   private dismissWarning(): void {
     if (!this.warned) {
       this.warned = true;
       this.warningText.enabled = false;
+      // A crossing signal while the warning is up counts as dismissal:
+      // the user is already interacting, so let traffic flow.
+      this.traffic.start();
     }
     if (!isNull(this.warningConfirmButton)) {
       this.warningConfirmButton.enabled = false;

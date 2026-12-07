@@ -42,6 +42,7 @@ export class TrafficDirector extends BaseScriptComponent {
   private vehicles: Vehicle[] = [];
   private spawnTimers: number[] = [];
   private frozen: boolean = false;
+  private running: boolean = false;
 
   onAwake(): void {
     for (let i = 0; i < TRAFFIC_TUNING.lanes.length; i++) {
@@ -50,8 +51,18 @@ export class TrafficDirector extends BaseScriptComponent {
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
   }
 
+  /** Begins spawning; called once the warning dialog is dismissed. */
+  public start(): void {
+    if (this.running) {
+      return;
+    }
+    this.running = true;
+    this.frozen = false;
+    print("TrafficDirector: started");
+  }
+
   private onUpdate(): void {
-    if (this.frozen) {
+    if (!this.running || this.frozen) {
       return;
     }
     const dt = getDeltaTime();

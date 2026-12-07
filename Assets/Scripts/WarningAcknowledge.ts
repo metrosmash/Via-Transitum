@@ -6,6 +6,8 @@ type PinchTarget = {
   onTriggerStart: { add(callback: () => void): unknown };
 };
 
+import { emitWarningAcknowledged } from "./ViaTransitum/warningBus";
+
 @component
 export class WarningAcknowledge extends BaseScriptComponent {
   @input
@@ -83,5 +85,6 @@ export class WarningAcknowledge extends BaseScriptComponent {
     if (!isNull(this.acknowledgeButton)) {
       this.acknowledgeButton.enabled = false;
     }
+    emitWarningAcknowledged();
   }
 }

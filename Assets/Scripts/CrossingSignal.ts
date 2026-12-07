@@ -33,10 +33,16 @@ export class CrossingSignal extends BaseScriptComponent {
   fallbackButton: SceneObject;
 
   @input
+  retryButton: SceneObject | null = null;
+
+  @input
   pressedFeedback: SceneObject;
 
   /** Called with the signal time when a decision registers. */
   public onSignal: ((now: number) => void) | null = null;
+
+  /** Called when the retry pill is pressed (feedback phase only). */
+  public onRetry: (() => void) | null = null;
 
   private gate: SignalGate = createSignalGate();
   private flashUntil: number = -Infinity;
@@ -53,24 +59,50 @@ export class CrossingSignal extends BaseScriptComponent {
     this.createEvent("TouchStartEvent").bind(() => this.trySignal());
 
     this.setButtonVisible(false);
+    this.setRetryVisible(false);
+    this.wireButton(this.fallbackButton, () => this.trySignal());
+    if (!isNull(this.retryButton)) {
+      this.wireButton(this.retryButton, () => this.tryRetry());
+    }
+    this.hideStatus();
+  }
+
+  private tryRetry(): void {
+    const now = getTime();
+    if (!this.gate.signal(now)) {
+      return;
+    }
+    this.pulseStatus(now);
+    if (this.onRetry !== null) {
+      this.onRetry();
+    }
+  }
+
+  private wireButton(
+    button: SceneObject,
+    onPress: () => void
+  ): void {
+    if (isNull(button)) {
+      print("CrossingSignal: button input is null");
+      return;
+    }
     const interactableType = requireType(
       "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable"
     ) as keyof ComponentNameMap;
-    const interactable = this.fallbackButton.createComponent(
+    const interactable = button.createComponent(
       interactableType
     ) as unknown as PinchTarget;
-    // The pill's collider lives on the CrossPill child, not the button root —
+    // The pill's collider lives on the pill child, not the button root —
     // walk the subtree the same way WarningAcknowledge does.
     const collider =
-      this.fallbackButton.getComponent("ColliderComponent") ??
-      this.findColliderInChildren(this.fallbackButton);
+      button.getComponent("ColliderComponent") ??
+      this.findColliderInChildren(button);
     if (!isNull(collider)) {
       interactable.colliders = [collider];
     } else {
-      print("CrossingSignal: no collider under " + this.fallbackButton.name);
+      print("CrossingSignal: no collider under " + button.name);
     }
-    interactable.onTriggerStart.add(() => this.trySignal());
-    this.hideStatus();
+    interactable.onTriggerStart.add(onPress);
   }
 
   private trySignal(): void {
@@ -173,5 +205,13 @@ export class CrossingSignal extends BaseScriptComponent {
       return;
     }
     this.fallbackButton.enabled = visible;
+  }
+
+  /** Shows or hides the retry button (visible only in the feedback phase). */
+  public setRetryVisible(visible: boolean): void {
+    if (isNull(this.retryButton)) {
+      return;
+    }
+    this.retryButton.enabled = visible;
   }
 }

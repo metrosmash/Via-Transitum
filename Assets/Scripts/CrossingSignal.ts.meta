@@ -31,6 +31,7 @@
   ScriptInputsHidden:
     fallbackButton: false
     pressedFeedback: false
+    retryButton: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -41,10 +42,12 @@
     []
   DefaultScriptInputs:
     - fallbackButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      retryButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       pressedFeedback: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
     - // @input SceneObject fallbackButton
+    - // @input SceneObject retryButton
     - // @input SceneObject pressedFeedback

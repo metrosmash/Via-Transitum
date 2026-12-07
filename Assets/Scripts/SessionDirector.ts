@@ -49,7 +49,9 @@ export class SessionDirector extends BaseScriptComponent {
     }
     // The crossing button appears only once the sim is running.
     this.signal.setButtonVisible(false);
+    this.signal.setRetryVisible(false);
     this.signal.onSignal = (now: number) => this.onSignal(now);
+    this.signal.onRetry = () => this.onRetry();
     onWarningAcknowledged(() => this.onWarningAcknowledged());
     this.createEvent("UpdateEvent").bind(() => this.onUpdate());
   }
@@ -87,10 +89,6 @@ export class SessionDirector extends BaseScriptComponent {
     if (this.beat.isArmed()) {
       return;
     }
-    if (this.session.phase === "feedback") {
-      this.restart();
-      return;
-    }
     const feedbackCase = judgeCrossing({
       leftFresh: this.checker.hasFreshCheck("left", now),
       rightFresh: this.checker.hasFreshCheck("right", now),
@@ -98,7 +96,17 @@ export class SessionDirector extends BaseScriptComponent {
     });
     this.session.onSignalAccepted(feedbackCase);
     this.traffic.freeze();
+    // The cross button's job is done: hide it, show retry in its place.
+    this.signal.setButtonVisible(false);
+    this.signal.setRetryVisible(true);
     this.showFeedback();
+  }
+
+  private onRetry(): void {
+    if (this.session.phase !== "feedback") {
+      return;
+    }
+    this.restart();
   }
 
   private showFeedback(): void {
@@ -119,6 +127,8 @@ export class SessionDirector extends BaseScriptComponent {
     this.traffic.clearVehicles();
     this.traffic.unfreeze();
     this.beat.cancel();
+    this.signal.setRetryVisible(false);
+    this.signal.setButtonVisible(true);
     this.signal.resetForNewLoop();
     this.feedbackText.enabled = false;
     this.summaryText.enabled = false;
